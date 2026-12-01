@@ -5,6 +5,10 @@ import { CtaButton } from '@/components/cta-button';
 import { CtaSection } from '@/components/cta-section';
 import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { createPageMetadata } from '@/lib/seo';
+import { getPublishedReferences } from '@/lib/supabase-server';
+import { referenceCategoryLabels } from '@/lib/types';
+
+export const revalidate = 60;
 
 export const metadata = createPageMetadata({
   title: 'Villanyszerelés Székesfehérvár – lakossági és vállalati elektromos munkák',
@@ -83,7 +87,8 @@ const workflow = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const references = (await getPublishedReferences()).slice(0, 3);
   return (
     <>
       <JsonLd
@@ -240,6 +245,61 @@ export default function HomePage() {
             <CtaButton href="/kapcsolat">Kérjen ajánlatot</CtaButton>
           </div>
         </div>
+      </section>
+
+      {/* References */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-3xl font-bold leading-tight sm:text-4xl">Korábbi munkáink</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-brand-muted">
+              A kivitelezési munkák minőségét legjobban az elkészült projektek mutatják be. Tekintse
+              meg referenciáinkat.
+            </p>
+          </div>
+          <CtaButton href="/referenciak" variant="secondary">
+            Referenciák megtekintése
+          </CtaButton>
+        </div>
+
+        {references.length > 0 ? (
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {references.map((project) => (
+              <article
+                key={project.id}
+                className="flex flex-col overflow-hidden rounded-lg border border-brand-divider bg-brand-card"
+              >
+                {project.image_url && (
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-brand-divider bg-brand-navy2">
+                    <Image
+                      src={project.image_url}
+                      alt={project.image_alt || project.title}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="inline-block w-fit rounded border border-brand-divider bg-brand-navy2 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-brand-yellow">
+                    {referenceCategoryLabels[project.category]}
+                  </span>
+                  <h3 className="mt-3 text-xl font-semibold leading-snug">{project.title}</h3>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed text-brand-muted">
+                    {project.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-10 rounded-lg border border-brand-divider bg-brand-card p-6 sm:p-8">
+            <p className="text-[15px] leading-relaxed text-brand-muted">
+              Referenciáink folyamatosan bővülnek – kizárólag valós, lezárt kivitelezéseket
+              teszünk közzé.
+            </p>
+          </div>
+        )}
       </section>
 
       <CtaSection

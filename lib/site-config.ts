@@ -14,6 +14,14 @@ export const siteConfig = {
   social: {
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? '',
   },
+  legal: {
+    companyName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME ?? '',
+    address: process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? '',
+    taxId: process.env.NEXT_PUBLIC_COMPANY_TAX_ID ?? '',
+    registrationNumber: process.env.NEXT_PUBLIC_COMPANY_REG_NO ?? '',
+    hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER ?? '',
+    hostingAddress: process.env.NEXT_PUBLIC_HOSTING_ADDRESS ?? '',
+  },
 } as const;
 
 export const navLinks = [

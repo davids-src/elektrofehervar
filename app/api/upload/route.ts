@@ -71,7 +71,7 @@ export async function POST(request: Request) {
       fileType: file.type,
       fileSize: file.size,
       // base64 payload, stored with the quote request server-side
-      data: `data:${file.type};base64,${buffer.toBase64()}`,
+      data: `data:${file.type};base64,${Buffer.from(buffer).toString('base64')}`,
     },
   });
 }

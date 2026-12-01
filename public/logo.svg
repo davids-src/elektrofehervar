@@ -1,0 +1,12 @@
+<svg viewBox="0 0 260 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="260" height="48" rx="6" fill="#071426" />
+  <g transform="translate(4, 0)">
+    <rect x="1.5" y="1.5" width="45" height="45" rx="4" stroke="#F5D90A" stroke-width="3" />
+    <path d="M7 40 h4 v-9 h4 v9 h5 v-14 h4 v14 h5 v-18 h4 v18 h5 v-11 h4 v11" fill="#F5D90A" opacity="0.35" />
+    <path d="M28 5 L16 26 h7 l-3 15 L34 19 h-7 l4 -14 z" fill="#F5D90A" />
+  </g>
+  <text x="60" y="31" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="21" letter-spacing="0.5">
+    <tspan fill="#FFFFFF">ELEKTRO</tspan>
+    <tspan fill="#F5D90A"> FEHÉRVÁR</tspan>
+  </text>
+</svg>
