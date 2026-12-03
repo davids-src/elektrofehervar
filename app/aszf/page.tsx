@@ -142,9 +142,9 @@ export default function TermsPage() {
                 eszközök költsége minden esetben külön, tételesen fizetendő.
               </li>
               <li>
-                A Szolgáltató nem alkalmaz óradíjas elszámolást: a díjazás fix munkadíj, darabár,
-                m²-ár, folyóméterár vagy előre elfogadott projektár alapján történik. A minimum
-                munkadíj bruttó 15 000 Ft.
+                A Szolgáltató feladatalapú munkadíjjal dolgozik: a díjazás fix munkadíj, darabár,
+                m²-ár, folyóméterár vagy előre elfogadott projektár alapján történik. Az egyes
+                szolgáltatások önállóan is a weboldalon feltüntetett áron érhetők el.
               </li>
               <li>
                 Székesfehérváron és a város 30 km-es körzetében a kiszállás díjmentes.

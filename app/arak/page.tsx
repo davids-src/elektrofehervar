@@ -7,7 +7,6 @@ import { CtaSection } from '@/components/cta-section';
 import { PriceList } from '@/components/price-list';
 import {
   approvedPriceItems,
-  formatHungarianPrice,
   priceCategories,
   pricingConditions,
   pricingPolicy,
@@ -17,9 +16,9 @@ import { siteConfig } from '@/lib/site-config';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
-  title: 'Villanyszerelés árak Székesfehérváron',
+  title: 'Villanyszerelési árak Székesfehérvár – Bruttó munkadíjak',
   description:
-    'Átlátható bruttó villanyszerelési munkadíjak Székesfehérváron és 30 km-es körzetében: 0 Ft kiszállási díj, 15 000 Ft minimum munkadíj, óradíj nélkül, tételes anyagköltséggel.',
+    'Átlátható lakossági, bruttó villanyszerelési árak Székesfehérváron és környékén: elektromos hibakeresés, szerelvényezés, elosztócsere és lakás újravezetékezés – feladatalapú munkadíjak, külön fizetendő anyagköltséggel.',
   path: '/arak',
 });
 
@@ -31,41 +30,41 @@ const pricingSteps = [
   },
   {
     step: '02',
-    title: 'Fix ajánlat vagy felmérés',
-    text: 'Kisebb tételeknél az árlista szerint fix munkadíjjal dolgozunk, nagyobb munkáknál díjmentes 30 km-es kiszállás után írásos fix ajánlat készül.',
+    title: 'Feladatalapú díjazás vagy felmérés',
+    text: 'Az árlistában szereplő tételek önállóan is a megadott áron érhetők el; nagyobb vagy egyedi munkáknál helyszíni felmérés után írásos ajánlat készül.',
   },
   {
     step: '03',
     title: 'Elkülönített anyagköltség',
-    text: 'Az anyagköltség minden esetben külön, tételesen szerepel, így pontosan látható a munkadíj és az alkatrészek ára.',
+    text: 'Az anyagköltség, a szerelvények és az egyéb felhasznált termékek minden esetben külön, tételesen szerepelnek.',
   },
   {
     step: '04',
-    title: 'Kivitelezés meglepetések nélkül',
-    text: 'Csak az előre elfogadott műszaki tartalom alapján dolgozunk; előre nem látható hiba esetén folytatás előtt új fix ajánlatot adunk.',
+    title: 'Kivitelezés jóváhagyással',
+    text: 'Többletmunkát minden esetben csak előzetes egyeztetés és az Ön jóváhagyása után végzünk el.',
   },
 ];
 
 const pricingFaqs = [
   {
-    q: 'A feltüntetett árak tartalmazzák az ÁFÁ-t?',
-    a: 'Igen. Minden feltüntetett ár bruttó ár, amely már tartalmazza a 27%-os ÁFÁ-t.',
+    q: 'A feltüntetett árak lakossági bruttó árak?',
+    a: 'Igen. Minden feltüntetett összeg lakossági, bruttó forintár, amely már tartalmazza a 27%-os ÁFÁ-t.',
   },
   {
     q: 'Az anyagköltség benne van a munkadíjban?',
-    a: 'Nem. A táblázatokban és tételeknél szereplő összegek bruttó munkadíjak. A felhasznált anyagok, szerelvények és védelmi eszközök költsége minden esetben külön, tételesen fizetendő.',
+    a: 'Nem. A táblázatokban és tételeknél szereplő összegek munkadíjak. Az anyagköltség, a szerelvények és az egyéb felhasznált termékek minden esetben külön fizetendők.',
+  },
+  {
+    q: 'Hogyan történik a díjazás?',
+    a: 'Feladatalapú munkadíjjal dolgozunk, így az egyes szolgáltatások önállóan is a táblázatban megadott bruttó áron érhetők el.',
   },
   {
     q: 'Mikor díjmentes a kiszállás?',
-    a: 'Székesfehérváron és a város 30 km-es körzetében a kiszállás díjmentes (0 Ft). A minimum munkadíj minden megrendelésnél 15 000 Ft.',
+    a: 'Székesfehérváron és a város 30 km-es körzetében a kiszállás díjmentes (0 Ft).',
   },
   {
-    q: 'Miért nincs óradíjas elszámolás?',
-    a: 'Ügyfeleink számára kiszámíthatóbb a fix munkadíj, darabár, m²-ár, folyóméterár vagy előre elfogadott projektár. Így a végösszeg nem függ az órák számától.',
-  },
-  {
-    q: 'Mi történik, ha a helyszínen rejtett hiba derül ki?',
-    a: 'Ha bontás vagy vizsgálat közben előre nem látható műszaki probléma merül fel, a további munkát csak az Ön által előzetesen elfogadott új, fix ajánlat alapján folytatjuk.',
+    q: 'Mit jelent a „Ft-tól” jelölés, és mi történik többletmunka esetén?',
+    a: 'A „Ft-tól” áraknál a végleges összeg a helyszíni adottságoktól, a hozzáféréstől és a műszaki tartalomtól függ. Többletmunkát minden esetben csak előzetes egyeztetés és ügyfél-jóváhagyás után végzünk el.',
   },
 ];
 
@@ -88,12 +87,13 @@ export default function PricingPage() {
             ]}
           />
           <h1 className="max-w-3xl text-3xl font-bold leading-tight text-brand-text sm:text-4xl lg:text-[42px]">
-            Villanyszerelés árak – átlátható munkadíjak
+            Villanyszerelési árak Székesfehérváron – bruttó munkadíjak
           </h1>
           <p className="mt-5 max-w-3xl leading-relaxed text-brand-muted">
-            A gyakori villanyszerelési munkákhoz előre meghatározott munkadíjakat biztosítunk. A
-            feltüntetett árak bruttó árak, az anyagköltséget külön, tételesen tüntetjük fel.
-            Székesfehérváron és 30 km-es körzetében külön kiszállási díjat nem számolunk fel.
+            Villanyszerelő Székesfehérvár és környéke területén átlátható, feladatalapú
+            munkadíjakkal. A feltüntetett árak lakossági, bruttó forintárak; az anyagköltség,
+            szerelvények és egyéb felhasznált termékek minden esetben külön fizetendők. Az egyes
+            szolgáltatások önállóan is a megadott áron érhetők el.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <CtaButton
@@ -117,11 +117,11 @@ export default function PricingPage() {
       <section className="border-b border-brand-divider bg-brand-navy">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div className="rounded-xl border border-brand-divider bg-brand-card p-5">
-            <p className="text-xs font-semibold tracking-wide text-brand-muted">Minimum munkadíj</p>
+            <p className="text-xs font-semibold tracking-wide text-brand-muted">Árazás típusa</p>
             <p className="mt-1.5 text-2xl font-bold text-brand-yellow">
-              {formatHungarianPrice(pricingPolicy.minimumLaborFee)}
+              {pricingPolicy.pricingType}
             </p>
-            <p className="mt-1 text-xs text-brand-muted">Bruttó, alkalomtól függetlenül</p>
+            <p className="mt-1 text-xs text-brand-muted">Önálló tételek, külön alapdíj nélkül</p>
           </div>
 
           <div className="rounded-xl border border-brand-divider bg-brand-card p-5">
@@ -130,20 +130,22 @@ export default function PricingPage() {
             </p>
             <p className="mt-1.5 text-2xl font-bold text-brand-yellow">Díjmentes (0&nbsp;Ft)</p>
             <p className="mt-1 text-xs text-brand-muted">
-              {pricingPolicy.primaryLocation} és {pricingPolicy.serviceRadiusKm} km-es körzete
+              {pricingPolicy.serviceArea}
             </p>
           </div>
 
           <div className="rounded-xl border border-brand-divider bg-brand-card p-5">
-            <p className="text-xs font-semibold tracking-wide text-brand-muted">ÁFA-tartalom</p>
+            <p className="text-xs font-semibold tracking-wide text-brand-muted">Lakossági árak</p>
             <p className="mt-1.5 text-2xl font-bold text-brand-text">Bruttó árak</p>
-            <p className="mt-1 text-xs text-brand-muted">Minden ár bruttó, 27% ÁFÁ-val</p>
+            <p className="mt-1 text-xs text-brand-muted">{pricingPolicy.vatLabel}</p>
           </div>
 
           <div className="rounded-xl border border-brand-divider bg-brand-card p-5">
-            <p className="text-xs font-semibold tracking-wide text-brand-muted">Elszámolási mód</p>
-            <p className="mt-1.5 text-2xl font-bold text-brand-text">Fix árazás</p>
-            <p className="mt-1 text-xs text-brand-muted">Nincs óradíj, anyag külön tétel</p>
+            <p className="text-xs font-semibold tracking-wide text-brand-muted">Anyagköltség</p>
+            <p className="mt-1.5 text-2xl font-bold text-brand-text">
+              {pricingPolicy.materialCost}
+            </p>
+            <p className="mt-1 text-xs text-brand-muted">Szerelvények és anyagok külön tétel</p>
           </div>
         </div>
       </section>
@@ -173,7 +175,22 @@ export default function PricingPage() {
           </nav>
         </div>
 
+        <div className="mb-6 rounded-xl border border-brand-yellow/30 bg-brand-navy2 p-4 text-sm leading-relaxed text-brand-muted sm:p-5">
+          <strong className="text-brand-text">Anyagköltség és munkadíj:</strong> A táblázatban
+          szereplő összegek lakossági, bruttó munkadíjak. Az anyagköltség, a szerelvények és az
+          egyéb felhasznált termékek minden esetben külön fizetendők. Az egyes szolgáltatások
+          önállóan is a megadott áron érhetők el.
+        </div>
+
         <PriceList categories={priceCategories} items={approvedPriceItems} />
+
+        <div className="mt-6 rounded-xl border border-brand-yellow/30 bg-brand-navy2 p-4 text-sm leading-relaxed text-brand-muted sm:p-5">
+          <strong className="text-brand-text">Tájékoztatás az árlista végén:</strong> Az
+          anyagköltség, a szerelvények és az egyéb felhasznált termékek minden esetben külön
+          fizetendők. A „Ft-tól” áraknál a végleges összeg a helyszíni adottságoktól, a
+          hozzáféréstől és a műszaki tartalomtól függ. Többletmunkát minden esetben csak előzetes
+          egyeztetés és ügyfél-jóváhagyás után végzünk el.
+        </div>
       </section>
 
       {/* Anyag és munkadíj különválasztása + Árképzési feltételek */}

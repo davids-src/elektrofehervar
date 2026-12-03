@@ -1,18 +1,14 @@
 import type { JobTypeOption } from './types';
 
 export type PriceCategoryId =
-  | 'kiszallas-alapdijak'
-  | 'hibakereses'
-  | 'konnektorok-kapcsolok'
-  | 'lampak-vilagitas'
+  | 'hibakereses-javitas'
+  | 'szerelvenyek-vilagitas'
   | 'keszulek-bekotes'
-  | 'elosztoszekrenyek'
-  | 'halozatfelujitas'
-  | 'uj-epites';
+  | 'elosztok-vedelem'
+  | 'halozat-kiepites';
 
 export type PriceType =
   | 'fix'
-  | 'dijmentes'
   | 'fix_indulo'
   | 'm2_indulo'
   | 'fm_indulo'
@@ -25,6 +21,9 @@ export interface ApprovedPriceItem {
   price: number | null;
   unit: string;
   type: PriceType;
+  suffix?: string;
+  condition?: string;
+  display?: string;
   note?: string;
   approved: boolean;
 }
@@ -41,145 +40,98 @@ export interface PriceCategoryInfo {
 export const pricingPolicy = {
   currency: 'HUF',
   vatLabel: 'Minden ár bruttó, 27% ÁFÁ-val',
-  minimumLaborFee: 15000,
+  pricingType: 'Feladatalapú munkadíj',
+  materialCost: 'Külön fizetendő',
   serviceRadiusKm: 30,
   primaryLocation: 'Székesfehérvár',
+  serviceArea: 'Székesfehérvár és környéke',
   hourlyPricing: false,
 } as const;
 
 export const pricingConditions: string[] = [
-  'Az árak bruttó árak, 27% ÁFÁ-val.',
-  'A feltüntetett árak munkadíjak, az anyagköltség külön fizetendő.',
-  'Székesfehérváron és 30 km-es körzetében a kiszállás díjmentes.',
-  'A minimum munkadíj 15 000 Ft.',
-  'A fix árak a leírt műszaki tartalomra és normál hozzáférhetőségre érvényesek.',
+  'Az árak lakossági, bruttó forintárak, amelyek tartalmazzák a 27%-os ÁFÁ-t.',
+  'A feltüntetett összegek feladatalapú munkadíjak; az anyagköltség, a szerelvények és az egyéb felhasznált termékek minden esetben külön fizetendők.',
+  'Az egyes szolgáltatások önállóan is a megadott feladatalapú munkadíjon érhetők el.',
+  'Székesfehérváron és 30 km-es körzetében a kiszállás díjmentes (0 Ft).',
+  'A „Ft-tól” áraknál a végleges összeg a helyszíni adottságoktól, a hozzáféréstől és a műszaki tartalomtól függ.',
   'Faljavítás, vakolás, festés, különleges rögzítés, nagy magasság és rendkívüli vésési munka nincs az alapárban.',
-  'Ha a helyszínen előre nem látható műszaki probléma derül ki, a munka folytatása előtt új fix ajánlatot kell adni.',
-  'Nagyobb munkák esetén helyszíni felmérés és írásos, tételes ajánlat szükséges.',
+  'Többletmunkát minden esetben csak előzetes egyeztetés és ügyfél-jóváhagyás után végzünk el.',
+  'Nagyobb vagy egyedi munkák esetén helyszíni felmérés alapján írásos, tételes ajánlat készül.',
 ];
 
 export const priceCategories: PriceCategoryInfo[] = [
   {
-    id: 'kiszallas-alapdijak',
-    title: 'Kiszállás és alapdíjak',
+    id: 'hibakereses-javitas',
+    title: 'Hibakeresés és javítás',
     description:
-      'Átlátható alapfeltételek óradíj nélkül, díjmentes kiszállással a 30 km-es körzeten belül.',
-    defaultJobType: 'Kisebb villanyszerelési munka',
-    serviceHref: '/villanyszereles-szekesfehervar',
-    serviceLabel: 'Lakossági villanyszerelés',
-  },
-  {
-    id: 'hibakereses',
-    title: 'Hibakeresés és hibaelhárítás',
-    description:
-      'Hibás áramkörök, zárlat vagy leoldó kismegszakítók szakszerű behatárolása és ellenőrzése.',
+      'Elektromos hibakeresés Székesfehérváron és környékén: hibás áramkörök, zárlat és FI-relé működésének szakszerű vizsgálata.',
     defaultJobType: 'Elektromos hibakeresés',
     serviceHref: '/villamos-hibakereses',
     serviceLabel: 'Elektromos hibakeresés',
   },
   {
-    id: 'konnektorok-kapcsolok',
-    title: 'Konnektorok és kapcsolók',
+    id: 'szerelvenyek-vilagitas',
+    title: 'Szerelvények és világítás',
     description:
-      'Szerelvények cseréje, áthelyezése és új csatlakozási pontok kialakítása.',
+      'Konnektorok és kapcsolók cseréje, áthelyezése, új kiállások kialakítása, valamint beltéri és kültéri lámpatestek felszerelése.',
     defaultJobType: 'Konnektor / kapcsoló / lámpa',
     serviceHref: '/villanyszereles-szekesfehervar',
-    serviceLabel: 'Szerelvényezés részletei',
-  },
-  {
-    id: 'lampak-vilagitas',
-    title: 'Lámpák és világítás',
-    description:
-      'Beltéri és kültéri világítótestek, függesztékek és spotlámpák felszerelése.',
-    defaultJobType: 'Konnektor / kapcsoló / lámpa',
-    serviceHref: '/villanyszereles-szekesfehervar',
-    serviceLabel: 'Világításszerelés',
+    serviceLabel: 'Villanyszerelés Székesfehérvár',
   },
   {
     id: 'keszulek-bekotes',
     title: 'Háztartási gépek bekötése',
     description:
-      'Konyhai és háztartási nagyfogyasztók szakszerű elektromos bekötése.',
+      'Elektromos sütők, főzőlapok, mosógépek és mosogatógépek szakszerű elektromos bekötése és csatlakoztatása.',
     defaultJobType: 'Elektromos készülék bekötése',
     serviceHref: '/villanyszereles-szekesfehervar',
     serviceLabel: 'Készülékbekötés részletei',
   },
   {
-    id: 'elosztoszekrenyek',
-    title: 'Elosztószekrények és védelem',
+    id: 'elosztok-vedelem',
+    title: 'Elosztók és védelem',
     description:
-      'Kismegszakítók, FI-relék, túlfeszültség-védelem beépítése és lakáselosztók cseréje.',
+      'Elosztócsere, lakáselosztó átalakítása, kismegszakítók, FI-relé és túlfeszültség-védelem szakszerű kiépítése.',
     defaultJobType: 'Elosztószekrény csere',
     serviceHref: '/elosztoszekreny-kialakitas',
     serviceLabel: 'Elosztószekrények',
   },
   {
-    id: 'halozatfelujitas',
-    title: 'Elektromos hálózat felújítása',
+    id: 'halozat-kiepites',
+    title: 'Elektromos hálózat kiépítése',
     description:
-      'Lakások és családi házak újravezetékezése, új áramkörök és kábelcsatornás kiépítések.',
+      'Lakás újravezetékezés, családi ház teljes hálózatfelújítása, új áramkörök és új építésű ingatlanok villamos kivitelezése.',
     defaultJobType: 'Elektromos hálózat felújítása',
     serviceHref: '/villamos-halozat-felujitas',
     serviceLabel: 'Hálózatfelújítás',
   },
-  {
-    id: 'uj-epites',
-    title: 'Új építésű ingatlanok',
-    description:
-      'Új építésű lakóingatlanok teljes villamos kivitelezése egyedi, előre elfogadott fix projektáron.',
-    defaultJobType: 'Új építésű ingatlan villanyszerelése',
-    serviceHref: '/uj-epitesu-ingatlanok',
-    serviceLabel: 'Új építésű ingatlanok',
-  },
 ];
 
 export const approvedPriceItems: ApprovedPriceItem[] = [
-  // Kiszállás és alapdíjak
-  {
-    id: 'min-munkadij',
-    categoryId: 'kiszallas-alapdijak',
-    name: 'Minimum munkadíj',
-    price: 15000,
-    unit: 'alkalom',
-    type: 'fix',
-    note: 'A legkisebb munkavégzés esetén is ennyi a minimális munkadíj.',
-    approved: true,
-  },
-  {
-    id: 'kiszallas-30km',
-    categoryId: 'kiszallas-alapdijak',
-    name: 'Kiszállás Székesfehérváron és 30 km-es körzetében',
-    price: 0,
-    unit: 'alkalom',
-    type: 'dijmentes',
-    note: 'A meghatározott szolgáltatási területen belül.',
-    approved: true,
-  },
-
-  // Hibakeresés és hibaelhárítás
+  // Hibakeresés és javítás
   {
     id: 'hibafeltaras-1-aramkor',
-    categoryId: 'hibakereses',
+    categoryId: 'hibakereses-javitas',
     name: 'Elektromos hibafeltárás – 1 hibajelenség / 1 áramkör',
-    price: 24900,
+    price: 21900,
     unit: 'alkalom',
     type: 'fix',
-    note: 'Egy konkrét hibajelenség és egy érintett áramkör vizsgálata. A javítás külön tétel.',
+    note: 'Egy konkrét hibajelenség és egy érintett áramkör vizsgálata. Az esetleges javítás külön tétel.',
     approved: true,
   },
   {
     id: 'tovabbi-aramkor-vizsgalat',
-    categoryId: 'hibakereses',
-    name: 'További áramkör vizsgálata ugyanazon helyszínen',
+    categoryId: 'hibakereses-javitas',
+    name: 'További áramkör vizsgálata',
     price: 9900,
     unit: 'áramkör',
     type: 'fix',
     approved: true,
   },
   {
-    id: 'zarlat-kismegszakito-behatarolas',
-    categoryId: 'hibakereses',
-    name: 'Zárlat vagy leoldó kismegszakító hibájának behatárolása',
+    id: 'zarlat-behatarolasa',
+    categoryId: 'hibakereses-javitas',
+    name: 'Zárlat behatárolása',
     price: 24900,
     unit: 'alkalom',
     type: 'fix',
@@ -187,7 +139,7 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
   },
   {
     id: 'fi-rele-ellenorzes',
-    categoryId: 'hibakereses',
+    categoryId: 'hibakereses-javitas',
     name: 'FI-relé működésének ellenőrzése',
     price: 12900,
     unit: 'alkalom',
@@ -196,29 +148,20 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
     approved: true,
   },
 
-  // Konnektorok és kapcsolók
+  // Szerelvények és világítás
   {
-    id: 'konnektor-csere',
-    categoryId: 'konnektorok-kapcsolok',
-    name: 'Konnektor cseréje',
+    id: 'konnektor-vagy-kapcsolo-csere',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Konnektor vagy kapcsoló cseréje',
     price: 7900,
     unit: 'db',
     type: 'fix',
     approved: true,
   },
   {
-    id: 'kapcsolo-csere',
-    categoryId: 'konnektorok-kapcsolok',
-    name: 'Kapcsoló cseréje',
-    price: 7900,
-    unit: 'db',
-    type: 'fix',
-    approved: true,
-  },
-  {
-    id: 'dupla-konnektor',
-    categoryId: 'konnektorok-kapcsolok',
-    name: 'Dupla konnektor felszerelése',
+    id: 'dupla-konnektor-csere',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Dupla konnektor cseréje',
     price: 9900,
     unit: 'db',
     type: 'fix',
@@ -226,60 +169,60 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
   },
   {
     id: 'konnektor-kapcsolo-athelyezes',
-    categoryId: 'konnektorok-kapcsolok',
+    categoryId: 'szerelvenyek-vilagitas',
     name: 'Konnektor vagy kapcsoló áthelyezése',
     price: 16900,
-    unit: 'pont',
+    unit: 'db',
     type: 'fix',
     approved: true,
   },
   {
     id: 'uj-konnektor-kiallas',
-    categoryId: 'konnektorok-kapcsolok',
+    categoryId: 'szerelvenyek-vilagitas',
     name: 'Új konnektor kiállás kialakítása',
     price: 22900,
-    unit: 'pont',
+    unit: 'kiállás',
     type: 'fix_indulo',
-    note: 'A pontos nyomvonal és falazat függvényében.',
+    suffix: 'Ft-tól',
     approved: true,
   },
-
-  // Lámpák és világítás
   {
-    id: 'mennyezeti-lampa',
-    categoryId: 'lampak-vilagitas',
-    name: 'Egyszerű mennyezeti lámpa felszerelése',
+    id: 'egyszeru-lampatest-felszereles',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Egyszerű lámpatest felszerelése',
     price: 10900,
     unit: 'db',
     type: 'fix',
     approved: true,
   },
   {
-    id: 'fuggesztek-csillar',
-    categoryId: 'lampak-vilagitas',
-    name: 'Függeszték vagy csillár felszerelése',
+    id: 'csillar-felszereles',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Csillár felszerelése',
     price: 14900,
     unit: 'db',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
   {
-    id: 'spotlampa',
-    categoryId: 'lampak-vilagitas',
-    name: 'Spotlámpa felszerelése',
+    id: 'sullyesztett-spotlampa-felszereles',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Süllyesztett spotlámpa felszerelése',
     price: 5900,
     unit: 'db',
     type: 'fix',
-    note: 'Meglévő előkészített kivágásba, minimum 4 darabos munkánál.',
+    condition: 'Minimum 4 darabos kivitelezés esetén',
     approved: true,
   },
   {
-    id: 'kulteri-lampa',
-    categoryId: 'lampak-vilagitas',
-    name: 'Kültéri lámpa felszerelése',
+    id: 'kulteri-lampatest-felszereles',
+    categoryId: 'szerelvenyek-vilagitas',
+    name: 'Kültéri lámpatest felszerelése',
     price: 14900,
     unit: 'db',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
 
@@ -307,7 +250,7 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
     categoryId: 'keszulek-bekotes',
     name: 'Sütő és főzőlap együttes bekötése',
     price: 37900,
-    unit: 'együttes munka',
+    unit: 'együttes munkadíj',
     type: 'fix',
     approved: true,
   },
@@ -321,10 +264,10 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
     approved: true,
   },
 
-  // Elosztószekrények és védelem
+  // Elosztók és védelem
   {
     id: 'kismegszakito-csere',
-    categoryId: 'elosztoszekrenyek',
+    categoryId: 'elosztok-vedelem',
     name: 'Kismegszakító cseréje',
     price: 10900,
     unit: 'db',
@@ -333,97 +276,103 @@ export const approvedPriceItems: ApprovedPriceItem[] = [
   },
   {
     id: 'fi-rele-beepites',
-    categoryId: 'elosztoszekrenyek',
-    name: 'FI-relé beépítése meglévő elosztóba',
-    price: 29900,
+    categoryId: 'elosztok-vedelem',
+    name: 'FI-relé beépítése',
+    price: 24900,
     unit: 'db',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
   {
     id: 'tulfeszultseg-vedelem',
-    categoryId: 'elosztoszekrenyek',
-    name: 'Túlfeszültség-védelem beépítése',
+    categoryId: 'elosztok-vedelem',
+    name: 'Túlfeszültség-védelem kiépítése',
     price: 34900,
-    unit: 'készülék',
+    unit: 'munkadíj',
     type: 'fix',
     approved: true,
   },
   {
     id: 'lakaseloszto-atalakitas',
-    categoryId: 'elosztoszekrenyek',
+    categoryId: 'elosztok-vedelem',
     name: 'Lakáselosztó átalakítása vagy bővítése',
     price: 49900,
-    unit: 'munka',
+    unit: 'munkadíj',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
   {
     id: 'lakaseloszto-teljes-csere',
-    categoryId: 'elosztoszekrenyek',
+    categoryId: 'elosztok-vedelem',
     name: 'Lakáselosztó teljes cseréje',
-    price: 119000,
-    unit: 'munka',
+    price: 99000,
+    unit: 'munkadíj',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
   {
     id: 'uj-lakaseloszto',
-    categoryId: 'elosztoszekrenyek',
+    categoryId: 'elosztok-vedelem',
     name: 'Új lakáselosztó kialakítása',
-    price: 139000,
-    unit: 'munka',
+    price: 119000,
+    unit: 'munkadíj',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
 
-  // Elektromos hálózat felújítása
+  // Elektromos hálózat kiépítése
   {
     id: 'lakas-ujravezetekezes',
-    categoryId: 'halozatfelujitas',
+    categoryId: 'halozat-kiepites',
     name: 'Lakás teljes újravezetékezése',
     price: 12500,
     unit: 'm²',
     type: 'm2_indulo',
+    suffix: 'Ft/m²-től',
     approved: true,
   },
   {
     id: 'csaladi-haz-ujravezetekezes',
-    categoryId: 'halozatfelujitas',
+    categoryId: 'halozat-kiepites',
     name: 'Családi ház teljes újravezetékezése',
     price: 12000,
     unit: 'm²',
     type: 'm2_indulo',
+    suffix: 'Ft/m²-től',
     approved: true,
   },
   {
     id: 'kabelcsatornas-kiepites',
-    categoryId: 'halozatfelujitas',
+    categoryId: 'halozat-kiepites',
     name: 'Kábelcsatornás vezetékkiépítés',
     price: 7500,
-    unit: 'fm',
+    unit: 'folyóméter',
     type: 'fm_indulo',
+    suffix: 'Ft/fm-től',
     approved: true,
   },
   {
     id: 'uj-aramkor',
-    categoryId: 'halozatfelujitas',
-    name: 'Új áramkör kialakítása',
+    categoryId: 'halozat-kiepites',
+    name: 'Új elektromos áramkör kialakítása',
     price: 29900,
     unit: 'áramkör',
     type: 'fix_indulo',
+    suffix: 'Ft-tól',
     approved: true,
   },
-
-  // Új építésű ingatlanok
   {
     id: 'uj-epites-teljes-kivitelezes',
-    categoryId: 'uj-epites',
+    categoryId: 'halozat-kiepites',
     name: 'Új építésű ingatlan teljes villamos kivitelezése',
     price: null,
     unit: 'projekt',
     type: 'egyedi_fix_ajanlat',
-    note: 'Alaprajz, kiállásszám és műszaki tartalom alapján.',
+    display: 'Egyedi, helyszíni felmérés alapján készített ajánlat',
     approved: true,
   },
 ];

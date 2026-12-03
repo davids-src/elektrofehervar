@@ -11,29 +11,39 @@ interface PriceListProps {
   items: ApprovedPriceItem[];
 }
 
-function renderPriceLabel(item: ApprovedPriceItem): string {
-  if (item.price === null || item.type === 'egyedi_fix_ajanlat') {
-    return 'Egyedi fix ajánlat';
-  }
-  if (item.type === 'dijmentes' && item.price === 0) {
-    return 'Díjmentes (0\u00A0Ft)';
-  }
-  const base = formatHungarianPrice(item.price);
-  const isStarting =
+function formatNumberWithSpaces(amount: number): string {
+  return Math.round(amount)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+}
+
+function isStartingPrice(item: ApprovedPriceItem): boolean {
+  return (
     item.type === 'fix_indulo' ||
     item.type === 'm2_indulo' ||
-    item.type === 'fm_indulo';
-  return isStarting ? `${base}-tól` : base;
+    item.type === 'fm_indulo'
+  );
+}
+
+function renderPriceLabel(item: ApprovedPriceItem): string {
+  if (item.price === null || item.type === 'egyedi_fix_ajanlat') {
+    return item.display ?? 'Egyedi, helyszíni felmérés alapján készített ajánlat';
+  }
+  if (item.suffix && item.suffix !== 'Ft-tól') {
+    return `${formatNumberWithSpaces(item.price)}\u00A0${item.suffix}`;
+  }
+  const base = formatHungarianPrice(item.price);
+  return isStartingPrice(item) ? `${base}-tól` : base;
 }
 
 function renderPriceSublabel(item: ApprovedPriceItem): string {
-  if (item.type === 'dijmentes') {
-    return `bruttó • ${item.unit} • nincs kiszállási munkadíj`;
-  }
   if (item.price === null || item.type === 'egyedi_fix_ajanlat') {
-    return `bruttó munkadíj • ${item.unit} • anyagköltség külön`;
+    return 'bruttó munkadíj • egyedi ajánlat • anyagköltség külön';
   }
-  return `bruttó munkadíj / ${item.unit} • anyag külön`;
+  if (item.unit === 'munkadíj' || item.unit === 'együttes munkadíj') {
+    return `bruttó ${item.unit} • anyagköltség külön`;
+  }
+  return `bruttó munkadíj / ${item.unit} • anyagköltség külön`;
 }
 
 export function PriceList({ categories, items }: PriceListProps) {
@@ -66,7 +76,7 @@ export function PriceList({ categories, items }: PriceListProps) {
                   {category.description}
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-4 shrink-0">
+              <div className="flex shrink-0 flex-wrap items-center gap-4">
                 <Link
                   href={category.serviceHref}
                   className="text-xs font-semibold text-brand-muted underline-offset-4 hover:text-brand-yellow hover:underline"
@@ -88,6 +98,9 @@ export function PriceList({ categories, items }: PriceListProps) {
                 const itemQuoteHref = `/kapcsolat?munka=${encodeURIComponent(
                   category.defaultJobType
                 )}&tetel=${encodeURIComponent(item.name)}`;
+                const isCustomOffer =
+                  item.price === null || item.type === 'egyedi_fix_ajanlat';
+                const starting = isStartingPrice(item);
 
                 return (
                   <li
@@ -100,16 +113,33 @@ export function PriceList({ categories, items }: PriceListProps) {
                           {item.name}
                         </h3>
                       </div>
+                      {item.condition && (
+                        <p className="mt-1 text-xs font-medium text-brand-yellow/90 sm:text-[13px]">
+                          {item.condition}
+                        </p>
+                      )}
                       {item.note && (
                         <p className="mt-1 text-xs leading-relaxed text-brand-muted sm:text-[13px]">
                           {item.note}
+                        </p>
+                      )}
+                      {starting && (
+                        <p className="mt-1 text-xs leading-relaxed text-brand-muted sm:text-[13px]">
+                          A végleges összeg a helyszíni adottságoktól, a hozzáféréstől és a műszaki
+                          tartalomtól függ.
                         </p>
                       )}
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 sm:shrink-0 sm:justify-end sm:gap-5">
                       <div className="sm:text-right">
-                        <p className="text-lg font-bold tracking-tight text-brand-yellow sm:text-xl">
+                        <p
+                          className={
+                            isCustomOffer
+                              ? 'max-w-xs text-sm font-bold leading-snug text-brand-yellow sm:text-base'
+                              : 'text-lg font-bold tracking-tight text-brand-yellow sm:text-xl'
+                          }
+                        >
                           {renderPriceLabel(item)}
                         </p>
                         <p className="text-[11px] font-medium text-brand-muted">
