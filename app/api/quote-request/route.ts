@@ -1,9 +1,33 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
 import { sendQuoteNotification } from '@/lib/email-notification';
 import { quoteRequestSchema } from '@/lib/quote-schema';
 
 export const dynamic = 'force-dynamic';
+
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const MAX_QUOTES_PER_IP = 5;
+const quoteHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  if (ip === 'unknown') return false;
+  const now = Date.now();
+  const cutoff = now - RATE_WINDOW_MS;
+  const recent = (quoteHits.get(ip) ?? []).filter((ts) => ts > cutoff);
+  if (recent.length >= MAX_QUOTES_PER_IP) {
+    quoteHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  quoteHits.set(ip, recent);
+  if (quoteHits.size > 1000) {
+    for (const [key, timestamps] of Array.from(quoteHits.entries())) {
+      if (timestamps.every((ts) => ts <= cutoff)) {
+        quoteHits.delete(key);
+      }
+    }
+  }
+  return false;
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -28,93 +52,44 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) {
+  // Spam protection: max 5 submissions per IP per rolling hour.
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: 'A szerver oldali mentés jelenleg nem elérhető. Kérjük, próbálja újra később.' },
-      { status: 503 }
+      { error: 'Túl sok elküldött kérés rövid időn belül. Kérjük, próbálja később.' },
+      { status: 429 }
     );
   }
 
-  const supabase = getSupabaseAdmin();
+  const normalizedEmail = (data.email ?? '').trim();
 
-  // Spam protection: max 5 submissions per IP per rolling hour.
-  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
-  try {
-    const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const { count, error } = await supabase
-      .from('quote_requests')
-      .select('id', { count: 'exact', head: true })
-      .eq('submitter_ip', ip)
-      .gte('created_at', since);
-    if (!error && (count ?? 0) >= 5) {
+  const mailResult = await sendQuoteNotification({
+    name: data.name,
+    email: normalizedEmail,
+    phone: data.phone,
+    city: data.city,
+    jobType: data.jobType,
+    propertyType: data.propertyType,
+    preferredTime: data.preferredTime,
+    description: data.description,
+    attachments: data.attachments,
+  });
+
+  if (!mailResult.ok) {
+    if (mailResult.reason === 'not_configured') {
       return NextResponse.json(
-        { error: 'Túl sok elküldött kérés rövid időn belül. Kérjük, próbálja később.' },
-        { status: 429 }
+        {
+          error:
+            'Az e-mailes továbbítás jelenleg nincs konfigurálva a szerveren. Kérjük, vegye fel velünk a kapcsolatot telefonon.',
+        },
+        { status: 503 }
       );
     }
-  } catch {
-    // Rate limiting is best-effort; never block a valid submission because of it.
-  }
-
-  const { attachments, ...core } = data;
-  const normalizedEmail = (core.email ?? '').trim();
-
-  try {
-    const { data: inserted, error: insertError } = await supabase
-      .from('quote_requests')
-      .insert({
-        name: core.name,
-        email: normalizedEmail,
-        phone: core.phone,
-        city: core.city,
-        job_type: core.jobType,
-        property_type: core.propertyType || null,
-        preferred_time: core.preferredTime || null,
-        description: core.description,
-        consent: core.consent,
-        submitter_ip: ip,
-      })
-      .select('id')
-      .single();
-    if (insertError || !inserted) throw insertError ?? new Error('insert failed');
-
-    if (attachments && attachments.length > 0) {
-      const rows = attachments.map((a) => ({
-        quote_request_id: inserted.id,
-        file_name: a.fileName,
-        file_type: a.fileType,
-        file_size: a.fileSize,
-        data: a.data,
-      }));
-      const { error: attachError } = await supabase
-        .from('quote_request_attachments')
-        .insert(rows);
-      if (attachError) {
-        // The request itself is saved; attachment failure must not lose the lead.
-        console.error('attachment insert failed', attachError.message);
-      }
-    }
-  } catch (error) {
-    console.error('quote request save failed', error);
     return NextResponse.json(
-      { error: 'Az ajánlatkérés elküldése nem sikerült. Kérjük, próbálja újra.' },
+      { error: 'Az ajánlatkérés elküldése nem sikerült. Kérjük, próbálja újra vagy telefonáljon.' },
       { status: 500 }
     );
   }
-
-  await sendQuoteNotification({
-    name: core.name,
-    email: normalizedEmail,
-    phone: core.phone,
-    city: core.city,
-    jobType: core.jobType,
-    propertyType: core.propertyType,
-    preferredTime: core.preferredTime,
-    description: core.description,
-    attachmentCount: attachments?.length ?? 0,
-  });
 
   return NextResponse.json({ ok: true });
 }

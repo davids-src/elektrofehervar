@@ -1,8 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { AlertCircle, CheckCircle2, FileText, Loader2, Paperclip, Trash2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { quoteRequestSchema } from '@/lib/quote-schema';
@@ -26,6 +26,7 @@ function formatFileSize(bytes: number): string {
 
 export function QuoteForm() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const pagePath = pathname || '/kapcsolat';
 
   const [name, setName] = useState('');
@@ -49,7 +50,23 @@ export function QuoteForm() {
 
   const formStartedRef = useRef(false);
   const submitLockRef = useRef(false);
+  const prefilledRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (prefilledRef.current) return;
+    const munka = searchParams.get('munka');
+    const tetel = searchParams.get('tetel');
+    if (munka && (jobTypeOptions as readonly string[]).includes(munka)) {
+      setJobType(munka);
+    }
+    if (tetel) {
+      setDescription(`Kiválasztott tétel az árlistából: ${tetel}\n\nRészletek: `);
+    }
+    if (munka || tetel) {
+      prefilledRef.current = true;
+    }
+  }, [searchParams]);
 
   const handleFormStart = () => {
     if (!formStartedRef.current) {

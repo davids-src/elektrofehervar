@@ -11,11 +11,16 @@ export const metadata = createPageMetadata({
 });
 
 export default function ImpressumPage() {
+  const providerDisplay =
+    siteConfig.legal.companyName && siteConfig.legal.companyName !== siteConfig.name
+      ? `${siteConfig.legal.companyName} (${siteConfig.name})`
+      : siteConfig.legal.companyName || siteConfig.name;
+
   const rows: Array<{ label: string; value: string }> = [
-    { label: 'Szolgáltató neve', value: siteConfig.legal.companyName || siteConfig.name },
+    { label: 'Szolgáltató neve', value: providerDisplay },
     {
       label: 'Működési terület',
-      value: `${siteConfig.addressLocality}, ${siteConfig.addressRegion}`,
+      value: `${siteConfig.addressLocality} és 30 km-es körzete (${siteConfig.addressRegion})`,
     },
     ...(siteConfig.legal.address ? [{ label: 'Székhely', value: siteConfig.legal.address }] : []),
     ...(siteConfig.legal.taxId ? [{ label: 'Adószám', value: siteConfig.legal.taxId }] : []),

@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 export const metadata = createPageMetadata({
   title: 'Adatkezelési tájékoztató',
   description:
-    'Az Elektro Fehérvár (elektrofehervar.hu) adatkezelési tájékoztatója az ajánlatkérő űrlap, a fájlfeltöltés és az e-mail értesítések adatkezeléséről.',
+    'Az Elektro Fehérvár (elektrofehervar.hu) adatkezelési tájékoztatója az ajánlatkérő űrlap, a fájlfeltöltés, a közvetlen e-mailes továbbítás és a hozzájárulás-alapú analitika adatkezeléséről.',
   path: '/adatkezeles',
 });
 
@@ -47,8 +47,10 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl font-semibold text-brand-yellow">1. Adatkezelő adatai</h2>
             <dl className="mt-3 space-y-1.5 text-[15px] leading-relaxed text-brand-muted">
               <div>
-                <dt className="inline font-medium text-brand-text">Név / Szolgáltató: </dt>
-                <dd className="inline">{controllerName}</dd>
+                <dt className="inline font-medium text-brand-text">Adatkezelő: </dt>
+                <dd className="inline">
+                  {controllerName} ({siteConfig.name})
+                </dd>
               </div>
               {siteConfig.legal.address && (
                 <div>
@@ -56,10 +58,16 @@ export default function PrivacyPolicyPage() {
                   <dd className="inline">{siteConfig.legal.address}</dd>
                 </div>
               )}
+              {siteConfig.legal.taxId && (
+                <div>
+                  <dt className="inline font-medium text-brand-text">Adószám: </dt>
+                  <dd className="inline">{siteConfig.legal.taxId}</dd>
+                </div>
+              )}
               <div>
                 <dt className="inline font-medium text-brand-text">Működési terület: </dt>
                 <dd className="inline">
-                  {siteConfig.addressLocality}, {siteConfig.addressRegion}
+                  {siteConfig.addressLocality} és 30 km-es körzete ({siteConfig.addressRegion})
                 </dd>
               </div>
               {siteConfig.email && (
@@ -99,15 +107,15 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 Település, munka típusa, ingatlan típusa, tervezett időpont és a munka rövid
-                leírása – a feladat felmérése és az árajánlat előkészítése érdekében.
+                leírása – a feladat felmérése és a fix árajánlat előkészítése érdekében.
               </li>
               <li>
-                Csatolt fényképek vagy PDF dokumentumok (opcionális) – a műszaki feladat és a
-                helyszíni adottságok előzetes megismerése érdekében.
+                Csatolt fényképek vagy PDF dokumentumok (opcionális, JPG/PNG/WebP/PDF, max. 5 MB)
+                – a műszaki feladat és a helyszíni adottságok előzetes megismerése érdekében.
               </li>
               <li>
-                Beküldő IP-címe (technikai naplóadat) – kizárólag a visszaélések és az
-                automatizált spam-beküldések megelőzése érdekében.
+                Beküldő IP-címe (ideiglenes memóriabeli korlátozás) – kizárólag a visszaélések és
+                az automatizált spam-beküldések megelőzése érdekében.
               </li>
             </ul>
           </div>
@@ -118,22 +126,21 @@ export default function PrivacyPolicyPage() {
               Az ajánlatkérés során megadott adatok és csatolmányok kezelésének jogalapja az
               érintett önkéntes hozzájárulása (GDPR 6. cikk (1) bekezdés a) pont), valamint a
               szerződés megkötését megelőző lépések megtétele az érintett kérésére (GDPR 6. cikk (1)
-              bekezdés b) pont). A spamvédelmi célú IP-cím kezelés jogalapja az adatkezelő jogos
+              bekezdés b) pont). A spamvédelmi célú IP-korlátozás jogalapja az adatkezelő jogos
               érdeke a rendszer biztonságának fenntartásához (GDPR 6. cikk (1) bekezdés f) pont).
             </p>
           </div>
 
           <div>
             <h2 className="text-xl font-semibold text-brand-yellow">
-              4. Fájlfeltöltés, e-mail értesítések és adatbiztonság
+              4. Fájlfeltöltés, e-mail továbbítás (Nodemailer SMTP) és tárolás
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-brand-muted">
-              Az ajánlatkérő űrlapon beküldött adatok és csatolt fájlok (JPG, PNG, WebP képek vagy
-              PDF dokumentumok) védett adatbázisban kerülnek tárolásra, soralapú hozzáférés-védelemmel
-              (RLS). A feltöltött fájlokhoz nem készül nyilvános hivatkozás, azokhoz harmadik
-              személyek jogosulatlanul nem férhetnek hozzá. Az ajánlatkérés beérkezéséről a
-              szolgáltató belső értesítési e-mail-címére technikai e-mail értesítés továbbítódik,
-              amely kizárólag az ajánlatkérés feldolgozását szolgálja.
+              A weboldal az ajánlatkérő űrlap adatait és a csatolt fájlokat nem tárolja külső
+              webes adatbázisban. A beküldött adatok és csatolmányok szerveroldali ellenőrzés
+              (fájlméret és fájltartalom-azonosítás) után hitelesített SMTP-kapcsolaton keresztül,
+              közvetlenül e-mailben továbbítódnak a Szolgáltató belső értesítési postafiókjába. A
+              feltöltött fájlokhoz nem jön létre nyilvános webes hivatkozás.
             </p>
           </div>
 
@@ -142,13 +149,13 @@ export default function PrivacyPolicyPage() {
               5. Adatmegőrzési idő és adatfeldolgozók
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-brand-muted">
-              Az ajánlatkéréssel kapcsolatos személyes adatokat és csatolmányokat az egyeztetés és
+              Az e-mailben beérkezett ajánlatkéréseket és csatolmányokat az egyeztetés és
               ajánlatadás lezárásáig, illetve amennyiben megbízás nem jön létre, legfeljebb 12
-              hónapig őrizzük meg, hacsak az érintett korábban nem kéri azok törlését. Megbízás és
-              számlázás esetén a számviteli bizonylatokat a vonatkozó jogszabályok (számviteli
-              törvény) szerinti megőrzési időig kezeljük. A weboldal üzemeltetéséhez, az adatok
-              tárolásához és az e-mail értesítések továbbításához tárhely-, adatbázis- és e-mail
-              infrastruktúra-szolgáltatókat veszünk igénybe adatfeldolgozóként.
+              hónapig őrizzük meg a levelezőrendszerben, hacsak az érintett korábban nem kéri azok
+              törlését. Megbízás és számlázás esetén a számviteli bizonylatokat a vonatkozó
+              jogszabályok (számviteli törvény) szerinti megőrzési időig kezeljük. A weboldal
+              üzemeltetéséhez és az e-mail továbbításához tárhely- és SMTP-szolgáltatókat veszünk
+              igénybe adatfeldolgozóként.
             </p>
           </div>
 

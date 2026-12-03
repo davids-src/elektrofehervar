@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import { Phone } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
@@ -54,14 +55,22 @@ export default function ContactPage() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <QuoteForm />
+            <Suspense
+              fallback={
+                <div className="rounded-xl border border-brand-divider bg-brand-card p-6 text-sm text-brand-muted sm:p-8">
+                  Ajánlatkérő űrlap betöltése...
+                </div>
+              }
+            >
+              <QuoteForm />
+            </Suspense>
           </div>
           <aside className="space-y-6">
             <div>
               <h2 className="text-xl font-semibold text-brand-text">Közvetlen elérhetőségek</h2>
               <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                Elsősorban Székesfehérváron, valamint egyeztetés alapján Fejér vármegye környező
-                településein vállalunk villanyszerelési munkákat.
+                Székesfehérváron és 30 km-es körzetében díjmentes kiszállással, távolabbi Fejér
+                vármegyei település esetén előzetes egyeztetéssel vállalunk munkát.
               </p>
             </div>
             <ContactLinks />
@@ -72,12 +81,15 @@ export default function ContactPage() {
               <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-brand-muted">
                 <li>1. Írja le a feladatot az űrlapon, és igény esetén csatoljon fotókat.</li>
                 <li>2. Telefonon vagy e-mailben egyeztetjük a helyszínt és a műszaki részleteket.</li>
-                <li>3. Szükség esetén helyszíni felmérés után írásos ajánlatot készítünk.</li>
+                <li>3. A 30 km-es körzeten belül díjmentes felmérés után fix írásos ajánlatot adunk.</li>
               </ol>
             </div>
             <div className="rounded-xl border border-brand-divider bg-brand-navy2 p-5 text-sm text-brand-muted">
               <p className="font-semibold text-brand-text">Jogi és adatkezelési információk</p>
               <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
+                <Link href="/aszf" className="text-brand-yellow underline hover:text-brand-yellow-hover">
+                  ÁSZF
+                </Link>
                 <Link href="/adatkezeles" className="text-brand-yellow underline hover:text-brand-yellow-hover">
                   Adatkezelési tájékoztató
                 </Link>

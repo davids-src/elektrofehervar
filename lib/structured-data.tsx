@@ -23,12 +23,22 @@ export function localBusinessJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'Electrician',
     name: siteConfig.name,
+    legalName: siteConfig.legal.companyName || undefined,
     url: siteConfig.url,
     image: `${siteConfig.url}/opengraph-image`,
     description: siteConfig.description,
     telephone: siteConfig.phone || undefined,
     email: siteConfig.email || undefined,
-    areaServed: siteConfig.areaServed,
+    areaServed: [
+      {
+        '@type': 'City',
+        name: siteConfig.addressLocality,
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: siteConfig.addressRegion,
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       addressLocality: siteConfig.addressLocality,
@@ -44,7 +54,7 @@ export function organizationJsonLd() {
     '@type': 'Organization',
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.svg`,
+    logo: `${siteConfig.url}/logo.png`,
   };
 }
 

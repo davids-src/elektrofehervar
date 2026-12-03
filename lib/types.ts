@@ -27,6 +27,8 @@ export const propertyTypeOptions = [
   'Egyéb',
 ] as const;
 
+export type PropertyTypeOption = (typeof propertyTypeOptions)[number];
+
 export const jobTypeOptions = [
   'Konnektor / kapcsoló / lámpa',
   'Kisebb villanyszerelési munka',
@@ -38,3 +40,5 @@ export const jobTypeOptions = [
   'Teljes lakás vagy családi ház villanyszerelése',
   'Egyéb',
 ] as const;
+
+export type JobTypeOption = (typeof jobTypeOptions)[number];

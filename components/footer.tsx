@@ -16,7 +16,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-4">
-            <Logo className="h-9 w-auto" />
+            <Logo className="h-11 w-auto" />
             <p className="max-w-sm text-sm leading-relaxed text-brand-muted">
               Lakossági villanyszerelés és elektromos kivitelezés Székesfehérváron és Fejér
               vármegyében. Kisebb javításoktól a teljes hálózatfelújításig, közvetlen szakmai

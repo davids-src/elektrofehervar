@@ -15,7 +15,7 @@ export const siteConfig = {
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? '',
   },
   legal: {
-    companyName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME ?? '',
+    companyName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME || 'SIROTECH Kft.',
     address: process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? '',
     taxId: process.env.NEXT_PUBLIC_COMPANY_TAX_ID ?? '',
     registrationNumber: process.env.NEXT_PUBLIC_COMPANY_REG_NO ?? '',
@@ -45,6 +45,7 @@ export const footerInfoLinks = [
   { href: '/rolunk', label: 'Rólunk' },
   { href: '/arak', label: 'Árak' },
   { href: '/kapcsolat', label: 'Kapcsolat' },
+  { href: '/aszf', label: 'ÁSZF' },
   { href: '/adatkezeles', label: 'Adatkezelési tájékoztató' },
   { href: '/impresszum', label: 'Impresszum' },
 ] as const;

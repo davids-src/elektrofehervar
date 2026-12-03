@@ -146,7 +146,7 @@ export function ServicePageContent({ data }: { data: ServicePageData }) {
                 href="/arak"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-brand-yellow hover:text-brand-yellow-hover"
               >
-                Tájékoztató árak és ajánlatadási tudnivalók
+                Bruttó munkadíjak és árlista megtekintése
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>

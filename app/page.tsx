@@ -329,14 +329,14 @@ export default function HomePage() {
                 Mennyibe kerül a villanyszerelés?
               </h2>
               <p className="mt-3 leading-relaxed text-brand-muted">
-                A kisebb szerelési munkák, hibakeresés és a nagyobb hálózatfelújítás ára eltérő
-                lehet. A költség a munka mennyiségétől, a meglévő hálózattól és az anyagigénytől
-                függ.
+                Átlátható, előre meghatározott bruttó munkadíjakkal dolgozunk óradíj nélkül,
+                tételesen feltüntetett anyagköltséggel. Székesfehérváron és 30 km-es körzetében
+                külön kiszállási díj nincs.
               </p>
             </div>
             <div className="mt-6">
               <CtaButton href="/arak" variant="secondary">
-                Tájékoztató árak
+                Bruttó árlista megtekintése
               </CtaButton>
             </div>
           </div>
@@ -344,12 +344,12 @@ export default function HomePage() {
           <div className="flex flex-col justify-between rounded-xl border border-brand-divider bg-brand-navy2 p-6 sm:p-8">
             <div>
               <h2 className="text-2xl font-bold leading-tight text-brand-text">
-                Villanyszerelés Székesfehérváron és környékén
+                Villanyszerelés Székesfehérváron és 30 km-es körzetében
               </h2>
               <p className="mt-3 leading-relaxed text-brand-muted">
-                Elsősorban Székesfehérváron vállalunk lakossági villanyszerelési munkákat. A
-                környező Fejér vármegyei települések esetén a megkeresés alapján egyeztetjük a
-                vállalhatóságot.
+                Elsősorban Székesfehérváron és 30 km-es körzetében vállalunk lakossági
+                villanyszerelési munkákat díjmentes kiszállással. Távolabbi Fejér vármegyei
+                település esetén előre egyeztetjük a vállalhatóságot.
               </p>
             </div>
             <div className="mt-6">

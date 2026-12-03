@@ -17,6 +17,7 @@ const routes: Array<{
   { path: '/arak', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/rolunk', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/kapcsolat', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/aszf', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/adatkezeles', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/impresszum', priority: 0.3, changeFrequency: 'yearly' },
 ];
