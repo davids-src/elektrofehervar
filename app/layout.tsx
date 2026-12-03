@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
@@ -6,7 +5,13 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { MobileCtaBar } from '@/components/mobile-cta-bar';
 import { AnalyticsListener } from '@/components/analytics-listener';
-import { JsonLd, localBusinessJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/structured-data';
+import { AnalyticsConsentGate } from '@/components/analytics-consent-gate';
+import {
+  JsonLd,
+  localBusinessJsonLd,
+  organizationJsonLd,
+  websiteJsonLd,
+} from '@/lib/structured-data';
 import { siteConfig } from '@/lib/site-config';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -32,33 +37,18 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const hasPhone = Boolean(siteConfig.phone);
+
   return (
     <html lang="hu" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-background font-sans text-foreground">
-        {ga4Id && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${ga4Id}');
-              `}
-            </Script>
-          </>
-        )}
+        <AnalyticsConsentGate ga4Id={ga4Id} />
         <AnalyticsListener />
         <Header />
-        <main className="flex-1 pb-[76px] md:pb-0">{children}</main>
+        <main className={hasPhone ? 'flex-1 pb-[76px] md:pb-0' : 'flex-1'}>{children}</main>
         <Footer />
         <MobileCtaBar />
-        <JsonLd
-          data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]}
-        />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]} />
       </body>
     </html>
   );

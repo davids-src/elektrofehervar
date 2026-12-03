@@ -1,85 +1,107 @@
-import { ServicePageContent } from '@/components/service-page-content';
-import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/structured-data';
+import { ServicePageContent, ServicePageData } from '@/components/service-page-content';
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'Elektromos hibakeresés és javítások – Székesfehérvár',
+  title: 'Elektromos hibakeresés és hibaelhárítás Székesfehérváron',
   description:
-    'Elektromos hibakeresés Székesfehérváron: elektromos hibák feltárása, áramkörök ellenőrzése, hibás szerelvények cseréje. Vegye fel velünk a kapcsolatot a javításhoz!',
+    'Leveri a biztosítékot, nem működik egy konnektor vagy visszatérő elektromos hibát tapasztal? Hibakeresés Székesfehérváron.',
   path: '/villamos-hibakereses',
 });
 
-const data = {
+const data: ServicePageData = {
   slug: 'villamos-hibakereses',
-  h1: 'Elektromos hibakeresés és villanyszerelési javítások',
+  h1: 'Elektromos hibakeresés és javítás',
   intro:
-    'Rendellenes működés, visszatérő áramkimaradás vagy hibás elektromos szerelvény esetén fontos a probléma szakszerű feltárása. A javítás minden esetben a hiba okának megismerésével kezdődik.',
-  ctaLabel: 'Kapcsolatfelvétel',
+    'Ha gyakran lekapcsol a kismegszakító, nem működik egy áramkör, melegszik egy szerelvény vagy visszatérő elektromos problémát tapasztal, a javítás előtt meg kell találni a hiba okát.',
+  ctaLabel: 'Hibakeresést kérek',
+  safetyNotice:
+    'Égett szag, szikrázás, füst vagy áramütésveszély esetén ne használja tovább az érintett berendezést. Ne bontsa meg a szerelvényt, és közvetlen veszély esetén hívja a 112-t.',
   taskItems: [
-    'Elektromos hibák feltárása',
-    'Áramkörök ellenőrzése',
-    'Hibás szerelvények cseréje',
-    'Elektromos csatlakozások ellenőrzése',
-    'Szükséges javítási munkák',
+    'Gyakran lekapcsoló kismegszakítók és FI-relé kiváltó okának feltárása',
+    'Nem működő konnektorok és világítási áramkörök ellenőrzése',
+    'Melegedő vagy sérült szerelvények vizsgálata és cseréje',
+    'Visszatérő elektromos problémák kivizsgálása',
+    'Hibás áramkörök és kötések feltárása',
+    'A feltárt hibák szakszerű javítása',
   ],
+  detailsHeading: 'A kiváltó ok megszüntetése a cél',
+  detailsText:
+    'Egy leoldó kismegszakító vagy elromlott konnektor mögött sokszor laza kötés, túlterhelt áramkör vagy elöregedett vezeték áll. A tüneti megoldás helyett megvizsgáljuk az érintett szakaszt, és egyeztetjük a biztonságos helyreállításhoz szükséges lépéseket.',
   audience: [
     {
-      title: 'Visszatérő problémával küzdő lakosok',
-      text: 'Aki ingatlanában visszatérően tapasztal áramkimaradást, lekapcsoló biztosítékokat vagy rendellenes működést, és a hibát szakemberrel szeretné megtaláltatni.',
+      title: 'Lekapcsoló biztosítékkal küzdő lakók',
+      text: 'Amikor egy háztartási gép bekapcsolásakor vagy terhelés nélkül is rendszeresen leold a kismegszakító vagy az áram-védőkapcsoló.',
     },
     {
-      title: 'Hibás szerelvények tulajdonosai',
-      text: 'Aki hibás aljzatot, kapcsolót vagy más elektromos szerelvényt szeretne szakszerűen cseréltetni, nem pedig ideiglenes megoldással működőképesen tartani.',
+      title: 'Részleges áramkimaradást tapasztalók',
+      text: 'Amikor egy helyiségben vagy az ingatlan egy részén megszűnik az áramellátás, miközben a főbiztosíték nem kapcsolt le.',
     },
     {
-      title: 'Vállalatok',
-      text: 'Aki üzlethelyiségében, irodájában vagy telephelyén tapasztal elektromos problémát, és azok gyors, szakszerű feltárása és javítása a cél.',
+      title: 'Melegedő, laza szerelvények tulajdonosai',
+      text: 'Ha egy dugalj, kapcsoló vagy kötődoboz szokatlanul melegszik, zizeg vagy láthatóan elszíneződött.',
     },
   ],
   workflow: [
-    { title: 'Kapcsolatfelvétel', text: 'Írja le, milyen elektromos problémát tapasztal az ingatlanban.' },
-    { title: 'Felmérés', text: 'A hiba jellegének megismerése és a feltáráshoz szükséges vizsgálatok elvégzése.' },
-    { title: 'Ajánlatadás', text: 'A hiba lokalizálása után részletes ajánlat a javítási munkákra.' },
-    { title: 'Javítás', text: 'A hibajelenség megszüntetése és a szükséges javítási munkák elvégzése.' },
+    {
+      title: 'Hibajelenség leírása',
+      text: 'Elmondja telefonon vagy az űrlapon, pontosan mi történik, és milyen körülmények között jelentkezik a hiba.',
+    },
+    {
+      title: 'Előzetes egyeztetés',
+      text: 'Szükség esetén fénykép alapján is megnézzük az elosztót vagy a sérült szerelvényt.',
+    },
+    {
+      title: 'Helyszíni feltárás',
+      text: 'Műszeres ellenőrzéssel és az áramkörök vizsgálatával behatároljuk a hiba helyét és okát.',
+    },
+    {
+      title: 'Javítás és egyeztetés',
+      text: 'A kisebb hibákat helyben kijavítjuk; nagyobb beavatkozás esetén előre egyeztetett ajánlat szerint lépünk tovább.',
+    },
   ],
   localRelevance:
-    'Hibakeresési és javítási munkáink során a hibajelenség mögött álló műszaki okot tárjuk fel, nem csupán a tünetet szüntetjük meg. Székesfehérváron és Fejér vármegye területén egyaránt vállalunk hibakeresést, lakossági és vállalati ingatlanokban egyaránt.',
+    'Székesfehérváron és a környező Fejér vármegyei településeken egyaránt vállalunk lakossági hibakeresést. A beérkező megkeresés alapján előre egyeztetjük a kiszállás időpontját és feltételeit.',
   relatedServices: [
+    { title: 'Elosztószekrények kialakítása és cseréje', href: '/elosztoszekreny-kialakitas' },
     { title: 'Villamos hálózat felújítása', href: '/villamos-halozat-felujitas' },
-    { title: 'Elosztószekrény kialakítása', href: '/elosztoszekreny-kialakitas' },
-    { title: 'Céges villanyszerelés', href: '/ceges-villanyszereles' },
+    { title: 'Lakossági villanyszerelés', href: '/villanyszereles-szekesfehervar' },
   ],
   faq: [
     {
-      question: 'Mennyire pontosítható a hibakeresés költsége?',
+      question: 'Mit tegyek, ha folyamatosan lekapcsol a biztosíték?',
       answer:
-        'A hibakeresés költsége a hibajelenség jellegétől függ. A helyszíni vizsgálatot követően részletes ajánlatot készítünk a javítási munkákra, így Ön a kivitelezés előtt pontosan tudja, mire számíthat.',
+        'Ha egy adott készülék használatakor kapcsol le, húzza ki a készüléket a konnektorból. Ha terhelés nélkül is azonnal visszaold, ne erőltesse a visszakapcsolást, hanem hívjon szakembert a hiba okának feltárásához.',
     },
     {
-      question: 'Minden elektromos hiba megtalálható anélkül, hogy bontanák a falakat?',
+      question: 'Miért melegszik a konnektor?',
       answer:
-        'A modern hibakeresési módszerekkel az esetek jelentős részében a hiba anélkül lokalizálható, hogy jelentős falbontásra lenne szükség. Ha mégis szükséges, azt előre egyeztetjük.',
+        'A melegedés oka gyakran meglazult vezeték-kötés, elhasználódott érintkező vagy az adott csatlakozóra jutó tartósan nagy terhelés. Ilyen esetben ne használja tovább az érintett konnektort a vizsgálatig.',
     },
     {
-      question: 'Milyen gyorsan tudnak kiszállni a hibakereséshez?',
+      question: 'Lehet fényképet küldeni a hibáról?',
       answer:
-        'A konkrét kiszállási idő a beérkező megkeresések mennyiségétől függ. Kérjük, írja meg, milyen problémát tapasztal, és igyekszünk minél hamarabb egyeztetni a helyszínelést.',
+        'Igen. Az ajánlatkérő űrlapon csatolhat fotót a biztosítéktábláról vagy a problémás szerelvényről, ami segít az előzetes tájékozódásban.',
     },
     {
-      question: 'Vállalnak vállalati hibakeresést is?',
+      question: 'Hogyan történik a hibakeresés díjazása?',
       answer:
-        'Igen, üzletek, irodák és telephelyek elektromos hibakeresését is vállaljuk. A vállalati ingatlanok esetében a munkavégzés a helyszín működéséhez igazítva zajlik.',
+        'A hibakeresés és a szükséges javítás költsége a hiba jellegétől és az időráfordítástól függ. A kiszállás és a feltárás feltételeit már az egyeztetéskor tisztázzuk.',
     },
   ],
+  ctaSection: {
+    title: 'Elektromos hibát tapasztal otthonában?',
+    text: 'Írja le röviden a hibajelenséget, vagy hívjon minket telefonon a részletek egyeztetéséhez.',
+  },
 };
 
-export default function HibakeresesPage() {
+export default function VillamosHibakeresesPage() {
   return (
     <>
       <JsonLd
         data={[
           serviceJsonLd({
-            name: 'Elektromos hibakeresés',
+            name: 'Elektromos hibakeresés és javítás Székesfehérváron',
             description: data.intro,
             path: '/villamos-hibakereses',
           }),
@@ -88,7 +110,6 @@ export default function HibakeresesPage() {
             { name: 'Szolgáltatások', path: '/szolgaltatasok' },
             { name: data.h1, path: '/villamos-hibakereses' },
           ]),
-          faqJsonLd(data.faq),
         ]}
       />
       <ServicePageContent data={data} />

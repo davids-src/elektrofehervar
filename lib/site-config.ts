@@ -3,7 +3,7 @@ export const siteConfig = {
   domain: 'elektrofehervar.hu',
   url: 'https://elektrofehervar.hu',
   description:
-    'Villanyszerelés és elektromos kivitelezés Székesfehérváron és Fejér vármegyében. Lakossági és vállalati elektromos munkák, átlátható ajánlatadással.',
+    'Lakossági villanyszerelés Székesfehérváron és Fejér vármegyében: kisebb javítások, hibakeresés, elosztószekrények, hálózatfelújítás és új építésű ingatlanok szerelése.',
   // Fill these in with the verified company contact details before go-live.
   // They appear on the site, in structured data and in notification e-mails.
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? '',
@@ -27,22 +27,23 @@ export const siteConfig = {
 export const navLinks = [
   { href: '/', label: 'Főoldal' },
   { href: '/szolgaltatasok', label: 'Szolgáltatások' },
-  { href: '/referenciak', label: 'Referenciák' },
   { href: '/rolunk', label: 'Rólunk' },
+  { href: '/arak', label: 'Árak' },
   { href: '/kapcsolat', label: 'Kapcsolat' },
 ] as const;
 
 export const footerServiceLinks = [
   { href: '/villanyszereles-szekesfehervar', label: 'Lakossági villanyszerelés' },
-  { href: '/villamos-halozat-felujitas', label: 'Hálózatfelújítás' },
+  { href: '/villamos-hibakereses', label: 'Elektromos hibakeresés' },
   { href: '/elosztoszekreny-kialakitas', label: 'Elosztószekrények' },
-  { href: '/villamos-hibakereses', label: 'Hibakeresés' },
+  { href: '/villamos-halozat-felujitas', label: 'Hálózatfelújítás' },
+  { href: '/uj-epitesu-ingatlanok', label: 'Új építésű ingatlanok' },
   { href: '/ceges-villanyszereles', label: 'Céges villanyszerelés' },
 ] as const;
 
 export const footerInfoLinks = [
   { href: '/rolunk', label: 'Rólunk' },
-  { href: '/referenciak', label: 'Referenciák' },
+  { href: '/arak', label: 'Árak' },
   { href: '/kapcsolat', label: 'Kapcsolat' },
   { href: '/adatkezeles', label: 'Adatkezelési tájékoztató' },
   { href: '/impresszum', label: 'Impresszum' },

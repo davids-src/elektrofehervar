@@ -1,9 +1,22 @@
 import { z } from 'zod';
 import { jobTypeOptions } from '@/lib/types';
 
+export const allowedAttachmentMimeTypes = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'application/pdf',
+] as const;
+
 export const quoteRequestSchema = z.object({
   name: z.string().trim().min(2, 'Kérjük, adja meg a nevét.').max(120),
-  email: z.string().trim().email('Kérjük, adjon meg érvényes e-mail címet.').max(200),
+  email: z
+    .string()
+    .trim()
+    .email('Kérjük, adjon meg érvényes e-mail címet.')
+    .max(200)
+    .optional()
+    .or(z.literal('')),
   phone: z
     .string()
     .trim()
@@ -30,7 +43,7 @@ export const quoteRequestSchema = z.object({
     .array(
       z.object({
         fileName: z.string().trim().min(1).max(255),
-        fileType: z.string().trim().min(1).max(120),
+        fileType: z.enum(allowedAttachmentMimeTypes),
         fileSize: z.number().int().positive().max(5 * 1024 * 1024),
         data: z.string().startsWith('data:').max(7 * 1024 * 1024),
       })

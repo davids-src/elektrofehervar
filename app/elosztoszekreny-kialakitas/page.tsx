@@ -1,85 +1,105 @@
-import { ServicePageContent } from '@/components/service-page-content';
-import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/structured-data';
+import { ServicePageContent, ServicePageData } from '@/components/service-page-content';
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'Elosztószekrény kialakítása és cseréje – Székesfehérvár',
+  title: 'Elosztószekrény csere és kialakítás Székesfehérvár',
   description:
-    'Elektromos elosztószekrény kialakítás és csere Székesfehérváron: áramkörök rendezése, védelmi készülékek beépítése, meglévő elosztók korszerűsítése. Kérjen ajánlatot!',
+    'Lakáselosztók cseréje, kialakítása és korszerűsítése Székesfehérváron és környékén.',
   path: '/elosztoszekreny-kialakitas',
 });
 
-const data = {
+const data: ServicePageData = {
   slug: 'elosztoszekreny-kialakitas',
-  h1: 'Elektromos elosztószekrény kialakítása és cseréje',
+  h1: 'Elosztószekrények kialakítása és cseréje',
   intro:
-    'Az elektromos elosztó a villamos hálózat egyik legfontosabb eleme. A megfelelő kialakítás, az áramkörök áttekinthető elrendezése és a megfelelő védelmi megoldások alapvető fontosságúak.',
-  ctaLabel: 'Ajánlatot kérek',
+    'Az elosztószekrény az elektromos hálózat egyik legfontosabb eleme. Kialakításakor a meglévő hálózatot, az áramköröket és a szükséges védelmi megoldásokat is figyelembe kell venni.',
+  ctaLabel: 'Ajánlatot kérek elosztócserére',
   taskItems: [
-    'Elosztószekrények cseréje',
-    'Új elosztók kialakítása',
-    'Áramkörök rendezése',
-    'Védelmi készülékek beépítése',
-    'Meglévő elosztók korszerűsítése',
+    'Régi biztosítéktáblák cseréje',
+    'Új lakáselosztók kialakítása',
+    'Kismegszakítók cseréje és méretezése',
+    'Áram-védőkapcsolók (FI-relé) alkalmazása',
+    'Túlfeszültség-védelem lehetőségének egyeztetése',
+    'Áramkörök áttekintése és feliratozása',
   ],
+  detailsHeading: 'Átlátható áramkörök, megfelelő védelem',
+  detailsText:
+    'Régebbi ingatlanokban gyakran hiányzik az áram-védőkapcsoló, a kismegszakítók elöregedtek vagy az áramkörök nincsenek egyértelműen megjelölve. A csere előtt ellenőrizzük a bejövő vezetékeket és az áramkörök állapotát, hogy az új lakáselosztó illeszkedjen a hálózathoz.',
   audience: [
     {
-      title: 'Régi elosztóval rendelkezők',
-      text: 'Aki ingatlanában régi típusú, áttekinthetetlen vagy nem megfelelő védelmi megoldásokkal rendelkező elosztót talál, és ezt szeretné szakszerűen cseréltetni.',
+      title: 'Régi biztosítéktáblával rendelkező lakások',
+      text: 'Amikor még olvadóbiztosítékos vagy elavult elosztótábla található a lakásban, és korszerű védelmi eszközökre van szükség.',
     },
     {
-      title: 'Felújítók és új építtetők',
-      text: 'Aki ingatlan-felújítás vagy új építés részeként igényli az elosztószekrény kialakítását vagy cseréjét, és ehhez megbízható kivitelezőt keres.',
+      title: 'Új készülékek vagy áramkörök miatt bővítők',
+      text: 'Ha új konyhai gépek, klíma vagy egyéb nagyobb fogyasztók bekötése miatt a régi elosztóban már nincs hely vagy megfelelő védelem.',
     },
     {
-      title: 'Vállalatok',
-      text: 'Aki üzlethelyiségében, irodájában vagy telephelyén a megnövekedett áramkör-igény miatt szeretné korszerűsíttetni az elosztókat.',
+      title: 'Felújítás és új építés előtt állók',
+      text: 'Amikor a hálózatfelújítás vagy új építés részeként áttekinthető, feliratozott lakáselosztó kialakítása szükséges.',
     },
   ],
   workflow: [
-    { title: 'Kapcsolatfelvétel', text: 'Ismerje meg velünk az elképzeléseit és a megoldandó feladatot.' },
-    { title: 'Felmérés', text: 'A meglévő elosztó és az áramkörök állapotának felmérése a helyszínen.' },
-    { title: 'Ajánlatadás', text: 'Részletes, átlátható ajánlat az elosztó kialakítására vagy cseréjére.' },
-    { title: 'Kivitelezés', text: 'Az elosztószekrény kialakítása vagy cseréje a műszaki tartalom szerint.' },
+    {
+      title: 'Előzetes egyeztetés',
+      text: 'Megbeszéljük a jelenlegi elosztó típusát és a bővítési vagy csereigényeket – fotó is segít.',
+    },
+    {
+      title: 'Helyszíni felmérés',
+      text: 'Felmérjük a meglévő áramköröket, a vezetékek állapotát és a beépítési helyet.',
+    },
+    {
+      title: 'Részletes ajánlat',
+      text: 'Pontos műszaki tartalommal és anyagigénnyel írásos ajánlatot készítünk.',
+    },
+    {
+      title: 'Kivitelezés és feliratozás',
+      text: 'Feszültségmentesítés mellett beépítjük az új elosztót, és feliratozzuk az áramköröket.',
+    },
   ],
   localRelevance:
-    'Székesfehérvári lakások és családi házak elosztói sok esetben még a korábbi évtizedek során készültek, és az áramkörök megosztása és védelmi megoldásai ma már nem felelnek meg a kívánt színvonalnak. Elosztószekrény-cseréket Székesfehérváron és Fejér vármegye településein egyaránt vállalunk.',
+    'Székesfehérváron sok lakásban és családi házban még korábbi évtizedekből származó biztosítéktáblák üzemelnek. Ezek korszerűsítését Székesfehérváron és Fejér vármegyében egyaránt vállaljuk.',
   relatedServices: [
     { title: 'Villamos hálózat felújítása', href: '/villamos-halozat-felujitas' },
     { title: 'Elektromos hibakeresés', href: '/villamos-hibakereses' },
-    { title: 'Lakossági villanyszerelés', href: '/villanyszereles-szekesfehervar' },
+    { title: 'Új építésű ingatlanok', href: '/uj-epitesu-ingatlanok' },
   ],
   faq: [
     {
-      question: 'Mikor érdemes cserélni az elosztószekrényt?',
+      question: 'Mikor indokolt az elosztószekrény cseréje?',
       answer:
-        'Cserére szorulhat, ha az elosztó nagyon régi, az áramkörök nem átláthatóak, a védelmi készülékek nem felelnek meg a ma elvártnak, vagy ha az elektromos hálózat bővítésekor már nem fér be új áramkör.',
+        'Indokolt lehet, ha még régi olvadóbiztosítékok vannak, nincs áram-védőkapcsoló (FI-relé), az eszközök láthatóan sérültek vagy melegednek, illetve ha új áramkörök kialakításához nincs elég hely.',
     },
     {
-      question: 'Milyen hosszú egy elosztócsere?',
+      question: 'Mi az a FI-relé?',
       answer:
-        'A legtöbb lakossági elosztócsere egy napon belül elvégezhető. A pontos időigényt a felmérés során rögzítjük, és ezt az ajánlatban is feltüntetjük.',
+        'A FI-relé (áram-védőkapcsoló) egy olyan védelmi eszköz, amely szivárgó áram vagy testzárlat esetén nagyon gyorsan lekapcsolja az áramkört, ezzel növelve a személy- és vagyonvédelmet.',
     },
     {
-      question: 'Kell az áramkimaradás a cseréhez?',
+      question: 'Minden régi elosztó cserére szorul?',
       answer:
-        'Igen, a csere során az elektromos hálózatot feszültségmentesíteni kell, ezért az adott ingatlanban időszakosan áramkimaradás történik. A pontos ütemezést előre egyeztetjük.',
+        'Nem minden esetben, de a pontos állapotot és a meglévő vezetékek megfelelőségét helyszíni felmérésen érdemes megvizsgálni. Ha egy régi rendszer állapota már nem teszi lehetővé a biztonságos bővítést, javasoljuk a korszerűsítést.',
     },
     {
-      question: 'Milyen védelmi készülékek kerülnek beépítésre?',
+      question: 'Mennyibe kerül egy elosztó cseréje?',
       answer:
-        'Minden esetben a vonatkozó szabványok szerinti védelmi megoldások kerülnek beépítésre, az ingatlan műszaki jellemzőihez és az áramkörök típusához igazítva. A részleteket az ajánlat tartalmazza.',
+        'Az ár függ az áramkörök számától, a beépítendő védelmi eszközöktől (kismegszakítók, FI-relé, esetleges túlfeszültség-védelem) és a meglévő vezetékek állapotától. Helyszíni felmérés után adunk pontos árajánlatot.',
     },
   ],
+  ctaSection: {
+    title: 'Elosztószekrény cseréjét vagy bővítését tervezi?',
+    text: 'Küldjön egy fotót a jelenlegi biztosítéktábláról az ajánlatkérő űrlapon, vagy egyeztessünk telefonon.',
+  },
 };
 
-export default function ElosztoPage() {
+export default function ElosztoszekrenyPage() {
   return (
     <>
       <JsonLd
         data={[
           serviceJsonLd({
-            name: 'Elosztószekrény kialakítása és cseréje',
+            name: 'Elosztószekrények kialakítása és cseréje Székesfehérváron',
             description: data.intro,
             path: '/elosztoszekreny-kialakitas',
           }),
@@ -88,7 +108,6 @@ export default function ElosztoPage() {
             { name: 'Szolgáltatások', path: '/szolgaltatasok' },
             { name: data.h1, path: '/elosztoszekreny-kialakitas' },
           ]),
-          faqJsonLd(data.faq),
         ]}
       />
       <ServicePageContent data={data} />

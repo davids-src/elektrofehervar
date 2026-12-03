@@ -18,12 +18,23 @@ export const referenceCategoryLabels: Record<ReferenceCategory, string> = {
   ceges: 'Céges kivitelezések',
 };
 
+export const propertyTypeOptions = [
+  'Lakás',
+  'Családi ház',
+  'Társasház',
+  'Üzlet / iroda',
+  'Új építésű ingatlan',
+  'Egyéb',
+] as const;
+
 export const jobTypeOptions = [
-  'Lakossági villanyszerelés',
-  'Villamos hálózat felújítása',
-  'Elosztószekrény kialakítása',
+  'Konnektor / kapcsoló / lámpa',
+  'Kisebb villanyszerelési munka',
   'Elektromos hibakeresés',
-  'Céges villanyszerelés',
-  'Új elektromos kiépítés',
+  'Elosztószekrény csere',
+  'Elektromos hálózat felújítása',
+  'Elektromos készülék bekötése',
+  'Új építésű ingatlan villanyszerelése',
+  'Teljes lakás vagy családi ház villanyszerelése',
   'Egyéb',
 ] as const;

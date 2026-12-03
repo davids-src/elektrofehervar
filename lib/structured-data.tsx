@@ -24,6 +24,7 @@ export function localBusinessJsonLd() {
     '@type': 'Electrician',
     name: siteConfig.name,
     url: siteConfig.url,
+    image: `${siteConfig.url}/opengraph-image`,
     description: siteConfig.description,
     telephone: siteConfig.phone || undefined,
     email: siteConfig.email || undefined,
@@ -56,7 +57,15 @@ export function websiteJsonLd() {
   };
 }
 
-export function serviceJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -69,18 +78,6 @@ export function serviceJsonLd({ name, description, path }: { name: string; descr
       url: siteConfig.url,
     },
     areaServed: siteConfig.areaServed,
-  };
-}
-
-export function faqJsonLd(faq: { question: string; answer: string }[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
   };
 }
 

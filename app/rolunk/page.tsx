@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CheckCircle2, MapPin, ShieldCheck, Wrench } from 'lucide-react';
+import { ArrowRight, ClipboardCheck, UserCheck, Wrench } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { CtaButton } from '@/components/cta-button';
 import { CtaSection } from '@/components/cta-section';
@@ -7,40 +7,36 @@ import { createPageMetadata } from '@/lib/seo';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
-  title: 'Rólunk – Elektro Fehérvár | Villanyszerelés Székesfehérvár',
+  title: 'Rólunk – saját szakemberrel, közvetlen egyeztetéssel',
   description:
-    'Ismerje meg az Elektro Fehérvárt! Megbízható villanyszerelési és elektromos kivitelezési megoldások Székesfehérváron és Fejér vármegyében lakossági és vállalati ügyfeleknek.',
+    'Ismerje meg az Elektro Fehérvárt! Lakossági villanyszerelés Székesfehérváron és Fejér vármegyében közvetlen szakmai egyeztetéssel, kisebb és nagyobb munkákhoz.',
   path: '/rolunk',
 });
 
-const pillars = [
+const sections = [
   {
-    icon: ShieldCheck,
-    title: 'Átgondolt műszaki megoldások',
-    text: 'Minden feladatot az ingatlan adottságaihoz és a valós használati igényekhez igazítva tervezünk meg.',
-  },
-  {
-    icon: CheckCircle2,
-    title: 'Átlátható kommunikáció és ajánlatadás',
-    text: 'A felmérést követően egyértelmű, részletezett ajánlatot adunk, rejtett költségek nélkül.',
+    icon: UserCheck,
+    title: 'Közvetlen kapcsolat a kivitelezővel',
+    text: 'A munkával kapcsolatos egyeztetés közvetlenül a kivitelezést végző szakemberrel történik.',
   },
   {
     icon: Wrench,
-    title: 'Precíz kivitelezés',
-    text: 'A kisebb szerelési munkáktól a hálózatfelújításig minden munkafázist gondosan, szakszerűen végzünk el.',
+    title: 'Kisebb és nagyobb munkák',
+    text: 'Nem kizárólag teljes felújításokat vállalunk. Kisebb villanyszerelési feladatokkal is lehet hozzánk fordulni.',
   },
   {
-    icon: MapPin,
-    title: 'Székesfehérvári és Fejér vármegyei jelenlét',
-    text: 'Helyi szolgáltatóként gyorsan és rugalmasan állunk lakossági és vállalati ügyfeleink rendelkezésére.',
+    icon: ClipboardCheck,
+    title: 'Előzetes egyeztetés',
+    text: 'A munkakezdés előtt tisztázzuk a feladatot, a műszaki tartalmat és a várható költségeket.',
   },
 ];
 
 const serviceLinks = [
   { label: 'Lakossági villanyszerelés Székesfehérváron', href: '/villanyszereles-szekesfehervar' },
-  { label: 'Villamos hálózat felújítása', href: '/villamos-halozat-felujitas' },
-  { label: 'Elosztószekrény kialakítása és cseréje', href: '/elosztoszekreny-kialakitas' },
   { label: 'Elektromos hibakeresés', href: '/villamos-hibakereses' },
+  { label: 'Elosztószekrény kialakítása és cseréje', href: '/elosztoszekreny-kialakitas' },
+  { label: 'Villamos hálózat felújítása', href: '/villamos-halozat-felujitas' },
+  { label: 'Új építésű ingatlanok villanyszerelése', href: '/uj-epitesu-ingatlanok' },
   { label: 'Céges villanyszerelés', href: '/ceges-villanyszereles' },
 ];
 
@@ -62,63 +58,66 @@ export default function AboutPage() {
               { name: 'Rólunk', path: '/rolunk' },
             ]}
           />
-          <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            Megbízható elektromos kivitelezés, átgondolt megoldásokkal
+          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-brand-text sm:text-4xl lg:text-[42px]">
+            Villanyszerelés közvetlen egyeztetéssel, saját szakemberrel
           </h1>
-          <div className="mt-6 max-w-3xl space-y-4 leading-relaxed text-brand-muted">
-            <p>
-              Az Elektro Fehérvár célja, hogy Székesfehérváron és környékén megbízható
-              villanyszerelési és elektromos kivitelezési szolgáltatást nyújtson lakossági és
-              vállalati ügyfelek számára.
-            </p>
-            <p>
-              Munkánk során a precíz kivitelezést, az átlátható kommunikációt és az ügyfelek műszaki
-              igényeihez igazodó megoldásokat tartjuk szem előtt.
-            </p>
-            <p>
-              Legyen szó egy kisebb villanyszerelési feladatról vagy összetettebb elektromos
-              munkáról, minden esetben a megfelelő műszaki megoldás megtalálására törekszünk.
-            </p>
-          </div>
-          <div className="mt-8">
-            <CtaButton href="/kapcsolat">Vegye fel velünk a kapcsolatot</CtaButton>
+          <p className="mt-5 max-w-3xl leading-relaxed text-brand-muted">
+            Az Elektro Fehérvár célja, hogy Székesfehérváron és környékén lakossági ügyfelek
+            számára is elérhető legyen a kisebb szerelési feladatoktól a nagyobb villamos
+            kivitelezésekig terjedő szolgáltatás.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <CtaButton href="/kapcsolat" ctaLocation="about_hero">
+              Ajánlatot kérek
+            </CtaButton>
+            <CtaButton href="/arak" variant="secondary">
+              Tájékoztató árak
+            </CtaButton>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <h2 className="text-2xl font-bold sm:text-3xl">Mire számíthat a közös munka során?</h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          {pillars.map((pillar) => (
-            <div
-              key={pillar.title}
-              className="rounded-lg border border-brand-divider bg-brand-card p-6"
-            >
-              <pillar.icon className="h-6 w-6 text-brand-yellow" aria-hidden />
-              <h3 className="mt-4 text-xl font-semibold">{pillar.title}</h3>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-brand-muted">{pillar.text}</p>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+        <h2 className="text-2xl font-bold text-brand-text sm:text-3xl">
+          Hogyan dolgozunk az ügyfelekkel?
+        </h2>
+        <div className="mt-8 divide-y divide-brand-divider rounded-xl border border-brand-divider bg-brand-card">
+          {sections.map((item) => (
+            <div key={item.title} className="flex flex-col gap-4 p-6 sm:flex-row sm:items-start sm:p-8">
+              <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-brand-divider bg-brand-navy2">
+                <item.icon className="h-5 w-5 text-brand-yellow" aria-hidden />
+              </div>
+              <div>
+                <h3 className="text-xl font-semibold text-brand-text">{item.title}</h3>
+                <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-brand-muted">
+                  {item.text}
+                </p>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
       <section className="border-t border-brand-divider bg-brand-navy2">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold sm:text-3xl">Fő szakterületeink</h2>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+          <h2 className="text-2xl font-bold text-brand-text sm:text-3xl">Fő szakterületeink</h2>
           <p className="mt-3 max-w-2xl leading-relaxed text-brand-muted">
-            Székesfehérváron és Fejér vármegyében az alábbi villanyszerelési területeken állunk
-            rendelkezésére:
+            Székesfehérváron és Fejér vármegyében az alábbi villanyszerelési feladatokban segítünk:
           </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {serviceLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group rounded-lg border border-brand-divider bg-brand-card p-5 transition-colors hover:border-brand-yellow/50"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-brand-divider bg-brand-card p-5 transition-colors hover:border-brand-yellow/60"
               >
-                <span className="font-semibold transition-colors group-hover:text-brand-yellow">
+                <span className="font-semibold text-brand-text transition-colors group-hover:text-brand-yellow">
                   {item.label}
                 </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-brand-yellow transition-transform group-hover:translate-x-1"
+                  aria-hidden
+                />
               </Link>
             ))}
           </div>
@@ -126,9 +125,8 @@ export default function AboutPage() {
       </section>
 
       <CtaSection
-        title="Beszéljük át az elektromos kivitelezési feladatot!"
-        text="Vegye fel velünk a kapcsolatot ajánlatkérés vagy helyszíni felmérés egyeztetése céljából."
-        buttonLabel="Vegye fel velünk a kapcsolatot"
+        title="Villanyszerelési feladatra keres szakembert?"
+        text="Írja le röviden, mire van szüksége, vagy hívjon minket a részletek egyeztetéséhez."
       />
     </>
   );

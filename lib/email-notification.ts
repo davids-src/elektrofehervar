@@ -1,6 +1,6 @@
 interface QuoteRequestData {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   city: string;
   jobType: string;
@@ -23,8 +23,8 @@ function escapeHtml(value: string): string {
 function buildHtml(data: QuoteRequestData): string {
   const rows: Array<[string, string]> = [
     ['Név', escapeHtml(data.name)],
-    ['E-mail', escapeHtml(data.email)],
     ['Telefonszám', escapeHtml(data.phone)],
+    ['E-mail', escapeHtml(data.email || 'Nem adott meg e-mail címet')],
     ['Település', escapeHtml(data.city)],
     ['Munka típusa', escapeHtml(data.jobType)],
     ['Ingatlan típusa', escapeHtml(data.propertyType || '—')],
@@ -42,7 +42,7 @@ function buildHtml(data: QuoteRequestData): string {
         )
         .join('')}
     </table>
-    <h3 style="font-family:Arial,sans-serif;">Projekt leírása</h3>
+    <h3 style="font-family:Arial,sans-serif;">A munka leírása</h3>
     <p style="font-family:Arial,sans-serif;font-size:14px;white-space:pre-wrap;">${escapeHtml(
       data.description
     )}</p>
@@ -57,6 +57,7 @@ export async function sendQuoteNotification(data: QuoteRequestData): Promise<boo
   if (!toEmail || !emailRegex.test(toEmail) || !apiKey) return false;
 
   try {
+    const replyTo = data.email && emailRegex.test(data.email) ? data.email : undefined;
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -68,7 +69,7 @@ export async function sendQuoteNotification(data: QuoteRequestData): Promise<boo
         to: [toEmail],
         subject: `Új ajánlatkérés – ${data.jobType} – ${data.city}`,
         html: buildHtml(data),
-        reply_to: emailRegex.test(data.email) ? data.email : undefined,
+        reply_to: replyTo,
       }),
     });
     return response.ok;

@@ -6,9 +6,10 @@ import { trackEvent } from '@/lib/analytics';
 
 const servicePaths = [
   '/villanyszereles-szekesfehervar',
-  '/villamos-halozat-felujitas',
-  '/elosztoszekreny-kialakitas',
   '/villamos-hibakereses',
+  '/elosztoszekreny-kialakitas',
+  '/villamos-halozat-felujitas',
+  '/uj-epitesu-ingatlanok',
   '/ceges-villanyszereles',
 ];
 
@@ -21,7 +22,7 @@ export function AnalyticsListener() {
     lastPath.current = pathname;
     trackEvent('page_view', { page_path: pathname });
     if (servicePaths.includes(pathname)) {
-      trackEvent('service_page_view', { service_path: pathname });
+      trackEvent('service_page_view', { page_path: pathname });
     }
   }, [pathname]);
 

@@ -59,13 +59,14 @@ export async function POST(request: Request) {
   }
 
   const { attachments, ...core } = data;
+  const normalizedEmail = (core.email ?? '').trim();
 
   try {
     const { data: inserted, error: insertError } = await supabase
       .from('quote_requests')
       .insert({
         name: core.name,
-        email: core.email,
+        email: normalizedEmail,
         phone: core.phone,
         city: core.city,
         job_type: core.jobType,
@@ -105,7 +106,7 @@ export async function POST(request: Request) {
 
   await sendQuoteNotification({
     name: core.name,
-    email: core.email,
+    email: normalizedEmail,
     phone: core.phone,
     city: core.city,
     jobType: core.jobType,

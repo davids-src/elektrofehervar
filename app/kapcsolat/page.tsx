@@ -1,13 +1,17 @@
+import Link from 'next/link';
+import { Phone } from 'lucide-react';
 import { Breadcrumb } from '@/components/breadcrumb';
 import { ContactLinks } from '@/components/contact-links';
+import { PhoneCta } from '@/components/cta-button';
 import { QuoteForm } from '@/components/quote-form';
 import { createPageMetadata } from '@/lib/seo';
+import { siteConfig } from '@/lib/site-config';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 
 export const metadata = createPageMetadata({
-  title: 'Kapcsolat és ajánlatkérés – Elektro Fehérvár',
+  title: 'Kapcsolat és ajánlatkérés',
   description:
-    'Kérjen ajánlatot villanyszerelési vagy elektromos kivitelezési munkára Székesfehérváron és Fejér vármegyében! Küldje el projektje adatait egyszerűen online.',
+    'Kérjen ajánlatot lakossági vagy céges villanyszerelési munkára Székesfehérváron és Fejér vármegyében! Küldje el a feladat leírását online vagy hívjon telefonon.',
   path: '/kapcsolat',
 });
 
@@ -29,39 +33,58 @@ export default function ContactPage() {
               { name: 'Kapcsolat', path: '/kapcsolat' },
             ]}
           />
-          <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+          <h1 className="max-w-3xl text-3xl font-bold leading-tight text-brand-text sm:text-4xl lg:text-[42px]">
             Kérjen ajánlatot villanyszerelési munkára!
           </h1>
           <p className="mt-4 max-w-2xl leading-relaxed text-brand-muted">
-            Írja meg, milyen villanyszerelési vagy elektromos kivitelezési feladathoz keres
-            szakembert. A megadott információk alapján felvesszük Önnel a kapcsolatot.
+            Kisebb szerelési feladat, elektromos hiba, hálózatfelújítás vagy új építés? Írja le
+            röviden, mire van szüksége, és egyeztessünk a munka részleteiről.
           </p>
+          {siteConfig.phone && (
+            <div className="mt-6 lg:hidden">
+              <PhoneCta variant="primary" ctaLocation="contact_mobile_top" className="w-full sm:w-auto">
+                <Phone className="h-4 w-4" aria-hidden />
+                Telefonálok: {siteConfig.phone}
+              </PhoneCta>
+            </div>
+          )}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <QuoteForm />
           </div>
           <aside className="space-y-6">
             <div>
-              <h2 className="text-xl font-semibold">Elérhetőségek</h2>
+              <h2 className="text-xl font-semibold text-brand-text">Közvetlen elérhetőségek</h2>
               <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                Lakossági és vállalati megkereséseket egyaránt fogadunk Székesfehérváron és Fejér
-                vármegye területén.
+                Elsősorban Székesfehérváron, valamint egyeztetés alapján Fejér vármegye környező
+                településein vállalunk villanyszerelési munkákat.
               </p>
             </div>
             <ContactLinks />
-            <div className="rounded-lg border border-brand-divider bg-brand-card p-5">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-yellow">
+            <div className="rounded-xl border border-brand-divider bg-brand-card p-5">
+              <h3 className="text-sm font-semibold tracking-wide text-brand-yellow">
                 Ajánlatkérés menete
               </h3>
               <ol className="mt-3 space-y-2.5 text-sm leading-relaxed text-brand-muted">
-                <li>1. Töltse ki az űrlapot, és szükség esetén csatoljon fotókat.</li>
-                <li>2. Áttekintjük a megkeresést, és egyeztetjük a részleteket.</li>
-                <li>3. Szükség esetén helyszíni felmérés után részletes ajánlatot adunk.</li>
+                <li>1. Írja le a feladatot az űrlapon, és igény esetén csatoljon fotókat.</li>
+                <li>2. Telefonon vagy e-mailben egyeztetjük a helyszínt és a műszaki részleteket.</li>
+                <li>3. Szükség esetén helyszíni felmérés után írásos ajánlatot készítünk.</li>
               </ol>
+            </div>
+            <div className="rounded-xl border border-brand-divider bg-brand-navy2 p-5 text-sm text-brand-muted">
+              <p className="font-semibold text-brand-text">Jogi és adatkezelési információk</p>
+              <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-2">
+                <Link href="/adatkezeles" className="text-brand-yellow underline hover:text-brand-yellow-hover">
+                  Adatkezelési tájékoztató
+                </Link>
+                <Link href="/impresszum" className="text-brand-yellow underline hover:text-brand-yellow-hover">
+                  Impresszum
+                </Link>
+              </div>
             </div>
           </aside>
         </div>

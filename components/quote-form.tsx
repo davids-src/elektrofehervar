@@ -2,10 +2,11 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { AlertCircle, CheckCircle2, FileText, Loader2, Paperclip, Trash2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { quoteRequestSchema } from '@/lib/quote-schema';
-import { jobTypeOptions } from '@/lib/types';
+import { jobTypeOptions, propertyTypeOptions } from '@/lib/types';
 
 interface UploadedAttachment {
   fileName: string;
@@ -24,12 +25,15 @@ function formatFileSize(bytes: number): string {
 }
 
 export function QuoteForm() {
+  const pathname = usePathname();
+  const pagePath = pathname || '/kapcsolat';
+
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [city, setCity] = useState('');
-  const [jobType, setJobType] = useState<string>('');
   const [propertyType, setPropertyType] = useState('');
+  const [jobType, setJobType] = useState<string>('');
   const [preferredTime, setPreferredTime] = useState('');
   const [description, setDescription] = useState('');
   const [consent, setConsent] = useState(false);
@@ -44,12 +48,13 @@ export function QuoteForm() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const formStartedRef = useRef(false);
+  const submitLockRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFormStart = () => {
     if (!formStartedRef.current) {
       formStartedRef.current = true;
-      trackEvent('quote_form_start');
+      trackEvent('quote_form_start', { page_path: pagePath });
     }
   };
 
@@ -101,6 +106,10 @@ export function QuoteForm() {
 
     if (newlyUploaded.length > 0) {
       setAttachments((prev) => [...prev, ...newlyUploaded]);
+      trackEvent('attachment_upload', {
+        page_path: pagePath,
+        job_type: jobType || 'unspecified',
+      });
     }
     if (fileInputRef.current) fileInputRef.current.value = '';
     setUploading(false);
@@ -112,7 +121,7 @@ export function QuoteForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting || uploading) return;
+    if (submitLockRef.current || submitting || uploading) return;
 
     setSubmitStatus('idle');
     setServerError(null);
@@ -132,16 +141,23 @@ export function QuoteForm() {
       attachments: attachments.length > 0 ? attachments : undefined,
     };
 
-    trackEvent('quote_form_submit', { job_type: jobType || 'unspecified' });
+    trackEvent('quote_form_submit', {
+      page_path: pagePath,
+      job_type: jobType || 'unspecified',
+    });
 
     const clientCheck = quoteRequestSchema.safeParse(payload);
     if (!clientCheck.success) {
       setFieldErrors(clientCheck.error.flatten().fieldErrors);
       setSubmitStatus('error');
-      trackEvent('quote_form_error', { reason: 'validation' });
+      trackEvent('quote_form_error', {
+        page_path: pagePath,
+        job_type: jobType || 'unspecified',
+      });
       return;
     }
 
+    submitLockRef.current = true;
     setSubmitting(true);
     try {
       const response = await fetch('/api/quote-request', {
@@ -160,18 +176,24 @@ export function QuoteForm() {
         if (result.fieldErrors) setFieldErrors(result.fieldErrors);
         setServerError(result.error ?? null);
         setSubmitStatus('error');
-        trackEvent('quote_form_error', { reason: `http_${response.status}` });
+        trackEvent('quote_form_error', {
+          page_path: pagePath,
+          job_type: clientCheck.data.jobType,
+        });
         return;
       }
 
-      trackEvent('quote_form_success', { job_type: clientCheck.data.jobType });
+      trackEvent('quote_form_success', {
+        page_path: pagePath,
+        job_type: clientCheck.data.jobType,
+      });
       setSubmitStatus('success');
       setName('');
-      setEmail('');
       setPhone('');
+      setEmail('');
       setCity('');
-      setJobType('');
       setPropertyType('');
+      setJobType('');
       setPreferredTime('');
       setDescription('');
       setConsent(false);
@@ -180,21 +202,25 @@ export function QuoteForm() {
       formStartedRef.current = false;
     } catch {
       setSubmitStatus('error');
-      trackEvent('quote_form_error', { reason: 'network' });
+      trackEvent('quote_form_error', {
+        page_path: pagePath,
+        job_type: jobType || 'unspecified',
+      });
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };
 
   const inputClass =
-    'mt-1.5 w-full rounded-md border border-brand-divider bg-brand-navy px-3.5 py-2.5 text-[15px] text-foreground placeholder:text-brand-muted/60 focus:border-brand-yellow focus:outline-none focus:ring-1 focus:ring-brand-yellow';
+    'mt-1.5 w-full rounded-lg border border-brand-divider bg-brand-navy px-3.5 py-2.5 text-[15px] text-brand-text placeholder:text-brand-muted/60 focus:border-brand-yellow focus:outline-none focus:ring-1 focus:ring-brand-yellow';
 
   return (
     <form
       onSubmit={handleSubmit}
       onFocus={handleFormStart}
       noValidate
-      className="rounded-lg border border-brand-divider bg-brand-card p-6 sm:p-8"
+      className="rounded-xl border border-brand-divider bg-brand-card p-6 sm:p-8"
     >
       {/* Honeypot field against automated bots */}
       <div className="hidden" aria-hidden="true">
@@ -213,26 +239,29 @@ export function QuoteForm() {
       {submitStatus === 'success' && (
         <div
           role="status"
-          className="mb-6 flex items-start gap-3 rounded-md border border-brand-yellow/60 bg-brand-navy2 p-4 text-sm leading-relaxed"
+          className="mb-6 flex items-start gap-3 rounded-lg border border-brand-yellow/60 bg-brand-navy2 p-4 text-sm leading-relaxed"
         >
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow" aria-hidden />
-          <p>
-            Köszönjük megkeresését! Ajánlatkérését sikeresen fogadtuk. Hamarosan felvesszük Önnel a
-            kapcsolatot.
-          </p>
+          <div>
+            <p className="font-semibold text-brand-text">Köszönjük a megkeresést!</p>
+            <p className="mt-1 text-brand-muted">
+              Az ajánlatkérése megérkezett. A megadott elérhetőségen egyeztetjük Önnel a munka
+              további részleteit.
+            </p>
+          </div>
         </div>
       )}
 
       {submitStatus === 'error' && (
         <div
           role="alert"
-          className="mb-6 flex items-start gap-3 rounded-md border border-destructive/70 bg-brand-navy2 p-4 text-sm leading-relaxed"
+          className="mb-6 flex items-start gap-3 rounded-lg border border-destructive/70 bg-brand-navy2 p-4 text-sm leading-relaxed"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden />
           <div>
-            <p>
+            <p className="text-brand-text">
               {serverError ||
-                'Az ajánlatkérés elküldése nem sikerült. Kérjük, próbálja újra, vagy vegye fel velünk a kapcsolatot telefonon vagy e-mailben.'}
+                'Az ajánlatkérés elküldése nem sikerült. Kérjük, ellenőrizze a mezőket, vagy vegye fel velünk a kapcsolatot telefonon.'}
             </p>
           </div>
         </div>
@@ -240,7 +269,7 @@ export function QuoteForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="quote-name" className="block text-sm font-medium">
+          <label htmlFor="quote-name" className="block text-sm font-medium text-brand-text">
             Név <span className="text-brand-yellow">*</span>
           </label>
           <input
@@ -251,7 +280,7 @@ export function QuoteForm() {
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Teljes név vagy cégnév"
+            placeholder="Teljes név"
             className={inputClass}
           />
           {fieldErrors.name?.[0] && (
@@ -260,27 +289,7 @@ export function QuoteForm() {
         </div>
 
         <div>
-          <label htmlFor="quote-email" className="block text-sm font-medium">
-            E-mail cím <span className="text-brand-yellow">*</span>
-          </label>
-          <input
-            id="quote-email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="pelda@email.hu"
-            className={inputClass}
-          />
-          {fieldErrors.email?.[0] && (
-            <p className="mt-1 text-xs text-destructive">{fieldErrors.email[0]}</p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="quote-phone" className="block text-sm font-medium">
+          <label htmlFor="quote-phone" className="block text-sm font-medium text-brand-text">
             Telefonszám <span className="text-brand-yellow">*</span>
           </label>
           <input
@@ -300,7 +309,26 @@ export function QuoteForm() {
         </div>
 
         <div>
-          <label htmlFor="quote-city" className="block text-sm font-medium">
+          <label htmlFor="quote-email" className="block text-sm font-medium text-brand-text">
+            E-mail cím <span className="text-xs font-normal text-brand-muted">(opcionális)</span>
+          </label>
+          <input
+            id="quote-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="pelda@email.hu"
+            className={inputClass}
+          />
+          {fieldErrors.email?.[0] && (
+            <p className="mt-1 text-xs text-destructive">{fieldErrors.email[0]}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="quote-city" className="block text-sm font-medium text-brand-text">
             Település <span className="text-brand-yellow">*</span>
           </label>
           <input
@@ -319,8 +347,31 @@ export function QuoteForm() {
         </div>
 
         <div>
-          <label htmlFor="quote-job-type" className="block text-sm font-medium">
-            Munka típusa <span className="text-brand-yellow">*</span>
+          <label htmlFor="quote-property-type" className="block text-sm font-medium text-brand-text">
+            Ingatlan típusa <span className="text-xs font-normal text-brand-muted">(opcionális)</span>
+          </label>
+          <select
+            id="quote-property-type"
+            name="propertyType"
+            value={propertyType}
+            onChange={(e) => setPropertyType(e.target.value)}
+            className={inputClass}
+          >
+            <option value="">Válasszon ingatlantípust...</option>
+            {propertyTypeOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          {fieldErrors.propertyType?.[0] && (
+            <p className="mt-1 text-xs text-destructive">{fieldErrors.propertyType[0]}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="quote-job-type" className="block text-sm font-medium text-brand-text">
+            Milyen munkára van szüksége? <span className="text-brand-yellow">*</span>
           </label>
           <select
             id="quote-job-type"
@@ -341,29 +392,12 @@ export function QuoteForm() {
             <p className="mt-1 text-xs text-destructive">{fieldErrors.jobType[0]}</p>
           )}
         </div>
-
-        <div>
-          <label htmlFor="quote-property-type" className="block text-sm font-medium">
-            Ingatlan típusa
-          </label>
-          <input
-            id="quote-property-type"
-            name="propertyType"
-            type="text"
-            value={propertyType}
-            onChange={(e) => setPropertyType(e.target.value)}
-            placeholder="pl. családi ház, lakás, iroda"
-            className={inputClass}
-          />
-          {fieldErrors.propertyType?.[0] && (
-            <p className="mt-1 text-xs text-destructive">{fieldErrors.propertyType[0]}</p>
-          )}
-        </div>
       </div>
 
       <div className="mt-5">
-        <label htmlFor="quote-preferred-time" className="block text-sm font-medium">
-          Tervezett munkavégzés időpontja
+        <label htmlFor="quote-preferred-time" className="block text-sm font-medium text-brand-text">
+          Tervezett munkavégzés időpontja{' '}
+          <span className="text-xs font-normal text-brand-muted">(opcionális)</span>
         </label>
         <input
           id="quote-preferred-time"
@@ -380,8 +414,8 @@ export function QuoteForm() {
       </div>
 
       <div className="mt-5">
-        <label htmlFor="quote-description" className="block text-sm font-medium">
-          Projekt részletes leírása <span className="text-brand-yellow">*</span>
+        <label htmlFor="quote-description" className="block text-sm font-medium text-brand-text">
+          A munka rövid leírása <span className="text-brand-yellow">*</span>
         </label>
         <textarea
           id="quote-description"
@@ -390,7 +424,7 @@ export function QuoteForm() {
           required
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Írja le röviden a megoldandó feladatot, a helyiségek vagy áramkörök számát, illetve minden fontos részletet..."
+          placeholder="Írja le röviden, milyen problémát tapasztal vagy milyen villanyszerelési munkára van szüksége."
           className={inputClass}
         />
         {fieldErrors.description?.[0] && (
@@ -399,30 +433,31 @@ export function QuoteForm() {
       </div>
 
       <div className="mt-5">
-        <label htmlFor="quote-attachments" className="block text-sm font-medium">
-          Fényképek vagy dokumentumok csatolása
+        <label htmlFor="quote-attachments" className="block text-sm font-medium text-brand-text">
+          Fényképek csatolása{' '}
+          <span className="text-xs font-normal text-brand-muted">(opcionális)</span>
         </label>
         <p className="mt-1 text-xs text-brand-muted">
-          Opcionális. Maximum {MAX_FILES} fájl (JPG, PNG, WebP, GIF vagy PDF, fájlonként legfeljebb 5 MB).
+          Maximum {MAX_FILES} fájl (JPG, PNG, WebP vagy PDF, fájlonként legfeljebb 5 MB).
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <label
             htmlFor="quote-attachments"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-brand-divider bg-brand-navy px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-brand-divider bg-brand-navy px-4 py-2 text-sm font-medium text-brand-text transition-colors hover:border-brand-yellow hover:text-brand-yellow"
           >
             {uploading ? (
               <Loader2 className="h-4 w-4 animate-spin text-brand-yellow" aria-hidden />
             ) : (
               <Paperclip className="h-4 w-4 text-brand-yellow" aria-hidden />
             )}
-            {uploading ? 'Feltöltés...' : 'Fájlok kiválasztása'}
+            {uploading ? 'Feltöltés...' : 'Fényképek vagy PDF kiválasztása'}
           </label>
           <input
             ref={fileInputRef}
             id="quote-attachments"
             type="file"
             multiple
-            accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
+            accept="image/jpeg,image/png,image/webp,application/pdf"
             disabled={uploading || attachments.length >= MAX_FILES}
             onChange={handleFileChange}
             className="sr-only"
@@ -434,7 +469,7 @@ export function QuoteForm() {
             {attachments.map((file, idx) => (
               <li
                 key={`${file.fileName}-${idx}`}
-                className="flex items-center justify-between gap-3 rounded-md border border-brand-divider bg-brand-navy px-3 py-2 text-sm"
+                className="flex items-center justify-between gap-3 rounded-lg border border-brand-divider bg-brand-navy px-3 py-2 text-sm"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <FileText className="h-4 w-4 shrink-0 text-brand-yellow" aria-hidden />
@@ -466,12 +501,12 @@ export function QuoteForm() {
             className="mt-1 h-4 w-4 shrink-0 rounded border-brand-divider bg-brand-navy text-brand-yellow focus:ring-brand-yellow"
           />
           <span>
-            Elolvastam és elfogadom az{' '}
+            Elolvastam az{' '}
             <Link href="/adatkezeles" className="text-brand-yellow underline hover:text-brand-yellow-hover">
               Adatkezelési tájékoztatót
             </Link>
-            , és hozzájárulok adataim kezeléséhez az ajánlatkérés megválaszolása céljából.{' '}
-            <span className="text-brand-yellow">*</span>
+            , és hozzájárulok a megadott adatok kezeléséhez az ajánlatkérés megválaszolása
+            céljából. <span className="text-brand-yellow">*</span>
           </span>
         </label>
         {fieldErrors.consent?.[0] && (
@@ -483,10 +518,10 @@ export function QuoteForm() {
         <button
           type="submit"
           disabled={submitting || uploading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand-yellow px-6 py-3.5 text-[15px] font-semibold uppercase tracking-wide text-brand-navy transition-colors hover:bg-brand-yellow-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-yellow px-6 py-3.5 text-[15px] font-semibold text-brand-navy transition-colors hover:bg-brand-yellow-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-          Ajánlatkérés elküldése
+          {submitting ? 'Küldés folyamatban...' : 'Ajánlatkérés elküldése'}
         </button>
       </div>
     </form>

@@ -1,85 +1,104 @@
-import { ServicePageContent } from '@/components/service-page-content';
-import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/structured-data';
+import { ServicePageContent, ServicePageData } from '@/components/service-page-content';
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'Céges villanyszerelés Székesfehérváron – vállalati elektromos munkák',
+  title: 'Céges villanyszerelés Székesfehérváron',
   description:
-    'Céges villanyszerelés Székesfehérváron: irodák, üzlethelyiségek és telephelyek elektromos kivitelezése. Kérjen vállalati ajánlatot villanyszerelési munkákra!',
+    'Villanyszerelési és elektromos kivitelezési munkák üzletek, irodák és vállalkozások részére.',
   path: '/ceges-villanyszereles',
 });
 
-const data = {
+const data: ServicePageData = {
   slug: 'ceges-villanyszereles',
-  h1: 'Villanyszerelés cégeknek és vállalkozásoknak',
+  h1: 'Villanyszerelés vállalkozások részére',
   intro:
-    'Üzletek, irodák, telephelyek és egyéb vállalati ingatlanok elektromos kivitelezési feladataihoz kínálunk megoldásokat. A munkákat az adott helyszín műszaki követelményeihez és a megrendelő igényeihez igazítjuk.',
-  ctaLabel: 'Vállalati ajánlatot kérek',
+    'Üzletek, irodák és kisebb vállalkozások elektromos szerelési, javítási és korszerűsítési feladatait is vállaljuk.',
+  ctaLabel: 'Ajánlatot kérek vállalkozásnak',
   taskItems: [
-    'Irodák elektromos kivitelezése',
-    'Üzlethelyiségek villanyszerelése',
-    'Telephelyek elektromos munkái',
-    'Elektromos hálózatok bővítése',
-    'Felújításokhoz kapcsolódó kivitelezés',
+    'Elektromos hibák javítása',
+    'Világítás és szerelvények cseréje, bővítése',
+    'Elosztók és áramkörök kialakítása, rendszerezése',
+    'Kisebb elektromos átalakítások',
+    'Üzlethelyiségek villamos munkái',
   ],
+  detailsHeading: 'A napi működéshez igazított kivitelezés',
+  detailsText:
+    'Üzlethelyiségekben és irodákban fontos, hogy a villanyszerelési munka minél kevésbé zavarja az ügyfélkiszolgálást vagy a munkavégzést. A kivitelezés ütemezését és az esetleges áramszünettel járó feladatokat előre egyeztetjük.',
   audience: [
     {
-      title: 'Irodák és irodaházak',
-      text: 'Aki irodáiban szeretne új munkapontokat, világítási megoldásokat vagy meglévő hálózatot bővíttetni, és ezért megbízható kivitelezőt keres.',
+      title: 'Üzlethelyiségek és bemutatótermek',
+      text: 'Új világítási pontok, pultokhoz szükséges csatlakozók, szerelvénycserék vagy nyitás előtti elektromos átalakítások.',
     },
     {
-      title: 'Kiskereskedők és üzlettulajdonosok',
-      text: 'Aki üzlethelyisége villanyszerelését szeretné megoldani vagy módosítani, például új világítási megoldások vagy gépészeti bővítések miatt.',
+      title: 'Irodák és rendelőhelyiségek',
+      text: 'Munkaállomások áramellátása, világításkorszerűsítés, külön áramkörök kialakítása vagy hibaelhárítás.',
     },
     {
-      title: 'Ipari és logisztikai telephelyek',
-      text: 'Aki telephelyén nagyobb volumenű elektromos kivitelezési munkát igényel, és ezért szakszerű, műszakilag átgondolt megoldást keres.',
+      title: 'Kisebb vállalkozások és műhelyek',
+      text: 'Elosztók rendbetétele, világítási és szerelvényezési munkák, valamint felmerülő elektromos hibák javítása.',
     },
   ],
   workflow: [
-    { title: 'Kapcsolatfelvétel', text: 'Ismerje meg velünk az elképzeléseit és a megoldandó feladatot.' },
-    { title: 'Helyszíni felmérés', text: 'A helyszín műszaki feltételeinek felmérése és az igények pontosítása.' },
-    { title: 'Ajánlatadás', text: 'Részletes, átlátható ajánlat a vállalati kivitelezés munkafolyamataira.' },
-    { title: 'Kivitelezés', text: 'A munkák elvégzése a helyszín működéséhez igazított ütemezéssel.' },
+    {
+      title: 'Igényfelmérés',
+      text: 'Egyeztetjük a helyiség funkcióját, a kívánt átalakításokat vagy a jelentkező hibát.',
+    },
+    {
+      title: 'Helyszíni szemle',
+      text: 'Megtekintjük a meglévő elosztót, az áramköröket és a kivitelezési feltételeket.',
+    },
+    {
+      title: 'Ajánlat és ütemezés',
+      text: 'Írásos ajánlatot adunk, és közösen kijelöljük a működést legkevésbé zavaró időpontot.',
+    },
+    {
+      title: 'Kivitelezés',
+      text: 'Az elfogadott műszaki tartalom szerint, pontos egyeztetés mellett elvégezzük a munkát.',
+    },
   ],
   localRelevance:
-    'Székesfehérvár gazdasági életében jelentős az irodák, üzlethelyiségek és ipari telephelyek száma, így vállalati villanyszerelési munkákat a megyeszékhelyen és Fejér vármegye más településein egyaránt vállalunk. A kivitelezést úgy szervezzük meg, hogy az adott vállalat működése minél kevésbé zavarodjon meg.',
+    'Székesfehérváron és Fejér vármegyében kis- és közepes vállalkozások, üzletek és irodák számára vállalunk villanyszerelési feladatokat, közvetlenül a munkát végző szakemberrel egyeztetve.',
   relatedServices: [
+    { title: 'Elosztószekrények kialakítása és cseréje', href: '/elosztoszekreny-kialakitas' },
+    { title: 'Elektromos hibakeresés', href: '/villamos-hibakereses' },
     { title: 'Villamos hálózat felújítása', href: '/villamos-halozat-felujitas' },
-    { title: 'Elosztószekrény kialakítása', href: '/elosztoszekreny-kialakitas' },
-    { title: 'Lakossági villanyszerelés', href: '/villanyszereles-szekesfehervar' },
   ],
   faq: [
     {
-      question: 'Milyen méretű vállalati munkát vállalnak?',
+      question: 'Milyen jellegű céges munkákat vállalnak?',
       answer:
-        'Kisebb irodai munkáktól nagyobb, többfázisú kivitelezési feladatokig egyaránt vállalunk villanyszerelést. A feladat méretétől függően helyszíni felmérést is végzünk.',
+        'Elsősorban üzlethelyiségek, irodák és kisebb vállalkozások elektromos hibaelhárítását, világítási és szerelvényezési munkáit, áramkör-bővítését és elosztószekrény-korszerűsítését vállaljuk.',
     },
     {
-      question: 'A kivitelezés zavarhatja a vállalat működését?',
+      question: 'Megoldható a munkavégzés nyitvatartási időn kívül is?',
       answer:
-        'A munkákat mindig a helyszín működéséhez igazítva végezzük. A pontos ütemezést előre egyeztetjük, így a kivitelezés beilleszthető a vállalat napi működésébe.',
+        'Előzetes egyeztetés alapján a munkát úgy ütemezzük, hogy az a lehető legkevésbé akadályozza a vállalkozás napi működését.',
     },
     {
-      question: 'Vállalnak hosszabb távú együttműködést is?',
+      question: 'Számlaképes a szolgáltatás cégek részére?',
       answer:
-        'Igen, tartós megrendelőkkel kialakított együttműködésben, több helyszínt érintő munkákra is vállalunk kivitelezést. Ennek részleteiről szívesen beszélünk személyesen.',
+        'Igen, minden elvégzett munkáról szabályszerű számlát állítunk ki az előzetesen egyeztetett feltételek szerint.',
     },
     {
-      question: 'Milyen gyorsan indulhat a kivitelezés?',
+      question: 'Hogyan kérhetek ajánlatot iroda vagy üzlet átalakításához?',
       answer:
-        'A konkrét kezdés időpontja a feladat méretétől és a beérkező megkeresések mennyiségétől függ. A felmérés után pontos időtartamot és kezdési időpontot rögzítünk az ajánlatban.',
+        'Az ajánlatkérő űrlapon vagy telefonon írja le röviden a helyszín adottságait és a tervezett munkát, majd egyeztetünk egy helyszíni szemlét.',
     },
   ],
+  ctaSection: {
+    title: 'Üzlete vagy irodája villanyszereléséhez keres szakembert?',
+    text: 'Vegye fel velünk a kapcsolatot telefonon vagy az online űrlapon, és egyeztessük a részleteket.',
+  },
 };
 
-export default function CegesPage() {
+export default function CegesVillanyszerelesPage() {
   return (
     <>
       <JsonLd
         data={[
           serviceJsonLd({
-            name: 'Céges villanyszerelés',
+            name: 'Céges villanyszerelés Székesfehérváron',
             description: data.intro,
             path: '/ceges-villanyszereles',
           }),
@@ -88,7 +107,6 @@ export default function CegesPage() {
             { name: 'Szolgáltatások', path: '/szolgaltatasok' },
             { name: data.h1, path: '/ceges-villanyszereles' },
           ]),
-          faqJsonLd(data.faq),
         ]}
       />
       <ServicePageContent data={data} />

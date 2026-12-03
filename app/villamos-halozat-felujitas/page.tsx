@@ -1,85 +1,105 @@
-import { ServicePageContent } from '@/components/service-page-content';
-import { JsonLd, serviceJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/structured-data';
+import { ServicePageContent, ServicePageData } from '@/components/service-page-content';
+import { JsonLd, serviceJsonLd, breadcrumbJsonLd } from '@/lib/structured-data';
 import { createPageMetadata } from '@/lib/seo';
 
 export const metadata = createPageMetadata({
-  title: 'Villamos hálózat felújítása és korszerűsítése – Székesfehérvár',
+  title: 'Elektromos hálózat felújítása Székesfehérváron',
   description:
-    'Elektromos hálózat felújítás Székesfehérváron: régi vezetékek cseréje, hálózat bővítése, új áramkörök kialakítása. Kérjen részletes ajánlatot hálózatfelújításra!',
+    'Régi alumínium vezetékek cseréje, új áramkörök és lakások, családi házak elektromos hálózatának felújítása.',
   path: '/villamos-halozat-felujitas',
 });
 
-const data = {
+const data: ServicePageData = {
   slug: 'villamos-halozat-felujitas',
-  h1: 'Villamos hálózat felújítása és korszerűsítése',
+  h1: 'Villamos hálózat felújítása',
   intro:
-    'A régi elektromos hálózatok sok esetben már nem felelnek meg a mai használati igényeknek. A felújítás során a meglévő rendszer állapotának és terhelhetőségének figyelembevételével alakítjuk ki a szükséges korszerűsítési megoldásokat.',
-  ctaLabel: 'Kérek ajánlatot hálózatfelújításra',
+    'Régebbi lakásokban és családi házakban az elektromos hálózat már nem feltétlenül felel meg a mai használati igényeknek. Felújítás előtt fel kell mérni a meglévő rendszer állapotát és a tervezett fogyasztókat.',
+  ctaLabel: 'Ajánlatot kérek felújításra',
   taskItems: [
-    'Régi vezetékek cseréje',
-    'Elektromos hálózat bővítése',
-    'Új áramkörök kialakítása',
-    'Lakásfelújításhoz kapcsolódó villanyszerelés',
-    'Meglévő hálózat átalakítása',
+    'Régi vezetékek cseréje rézvezetékre',
+    'Alumínium hálózatok állapotának vizsgálata',
+    'Új áramkörök kialakítása a mai fogyasztókhoz',
+    'Konyhai és fürdőszobai áramkörök kialakítása',
+    'Elosztószekrény korszerűsítése',
+    'Felújítás előtti műszaki egyeztetés',
   ],
+  detailsHeading: 'A mai terhelésre méretezett hálózat',
+  detailsText:
+    'A korábbi évtizedekben kiépített alumínium vezetékek és kevés áramkör gyakran nem bírják el a mai konyhai gépek, klímák és egyéb berendezések együttes használatát. A felújítás során átgondoljuk az áramkörök elosztását és a csatlakozási pontok helyét.',
   audience: [
     {
-      title: 'Régi ingatlanok tulajdonosai',
-      text: 'Aki régebbi építésű lakásban vagy házban él, és az elektromos hálózatot a mai igényekhez igazítva szeretné korszerűsíttetni.',
+      title: 'Régebbi lakások tulajdonosai',
+      text: 'Amikor az ingatlanban még régi alumínium vagy elöregedett szigetelésű vezetékek vannak, és teljes vagy részleges felújítás előtt állnak.',
     },
     {
-      title: 'Felújítók',
-      text: 'Aki lakás- vagy házfelújítás keretében az elektromos hálózat cseréjét is el szeretné végeztetni, így minden munkafázis egyszerre, átgondolt ütemezéssel zajlik.',
+      title: 'Családi házat korszerűsítők',
+      text: 'Ha a belső átalakítás, festés vagy konyhafelújítás előtt szeretnék megbízható alapokra helyezni a teljes villamos rendszert.',
     },
     {
-      title: 'Növekvő igényű felhasználók',
-      text: 'Aki egyre több elektromos eszközt használ, és a meglévő hálózat terhelhetősége már nem megfelelő.',
+      title: 'Megnövekedett fogyasztású háztartások',
+      text: 'Ha új nagyfogyasztók – például elektromos sütő, indukciós főzőlap, mosó- és szárítógép – miatt önálló áramkörökre van szükség.',
     },
   ],
   workflow: [
-    { title: 'Kapcsolatfelvétel', text: 'Ismerje meg velünk az elképzeléseit és a megoldandó feladatot.' },
-    { title: 'Felmérés', text: 'A meglévő hálózat állapotának felmérése és a szükséges műszaki igények pontosítása.' },
-    { title: 'Ajánlatadás', text: 'Részletes, átlátható ajánlat a felújítás munkafolyamatairól és ütemezéséről.' },
-    { title: 'Kivitelezés', text: 'A hálózatfelújítás elvégzése az egyeztetett műszaki tartalom szerint.' },
+    {
+      title: 'Megkeresés',
+      text: 'Elmondja az ingatlan típusát, méretét és hogy teljes vagy részleges felújítást tervez.',
+    },
+    {
+      title: 'Helyszíni felmérés',
+      text: 'Megvizsgáljuk a jelenlegi hálózatot, a falazat jellegét és rögzítjük a kívánt kiállásokat.',
+    },
+    {
+      title: 'Tételes ajánlat',
+      text: 'A felmérés után részletes árajánlatot adunk a munkadíj és az anyagigény tisztázásával.',
+    },
+    {
+      title: 'Kivitelezés és átadás',
+      text: 'Az ütemezés szerint elvégezzük a vésést, vezetékezést, elosztócserét és a szerelvényezést.',
+    },
   ],
   localRelevance:
-    'Székesfehérvár épületállományában jelentős számban találhatók olyan ingatlanok, amelyek elektromos hálózata a jelenlegi igényekhez képest elavult. Hálózatfelújítási munkáink során az adott épület korát, vezetékrendszerét és a használati szokásokat egyaránt figyelembe vesszük, Székesfehérváron és Fejér vármegye területén egyaránt.',
+    'Székesfehérváron mind a régebbi építésű lakótelepi lakásokban, mind a korábbi évtizedekben épült családi házakban gyakori igény az elektromos hálózat korszerűsítése. Székesfehérváron és Fejér vármegye területén egyaránt vállaljuk a kivitelezést.',
   relatedServices: [
+    { title: 'Elosztószekrények kialakítása és cseréje', href: '/elosztoszekreny-kialakitas' },
     { title: 'Lakossági villanyszerelés', href: '/villanyszereles-szekesfehervar' },
-    { title: 'Elosztószekrény kialakítása', href: '/elosztoszekreny-kialakitas' },
-    { title: 'Céges villanyszerelés', href: '/ceges-villanyszereles' },
+    { title: 'Új építésű ingatlanok', href: '/uj-epitesu-ingatlanok' },
   ],
   faq: [
     {
-      question: 'Mikor szükséges a villamos hálózat felújítása?',
+      question: 'Mikor szükséges a teljes hálózat felújítása?',
       answer:
-        'Jelzés lehet, ha a biztosítékok gyakran lekapcsolnak, a vezetékek melegednek, az aljzatok nem megfelelően működnek, vagy ha az ingatlan vezetékrendszere több évtizedes. Pontosabb képet a helyszíni felmérés ad.',
+        'Ha a vezetékek több évtizedesek, alumíniumból készültek, gyakran melegednek a kötések vagy lekapcsolnak a biztosítékok, illetve ha a jelenlegi áramkörök száma már nem elegendő a biztonságos használathoz.',
     },
     {
-      question: 'Megoldható a felújítás fázisokban is?',
+      question: 'Mennyire bontással jár a vezetékcsere?',
       answer:
-        'Igen, lehetőség van a felújítás ütemezésére, azaz a munkákat szakaszosan is el tudjuk végezni, hogy az ingatlan használhatósága minél kevésbé zavarodjon meg.',
+        'A téglafalazatú és panel ingatlanok eltérő technológiát igényelnek, és az új vezetékek elhelyezése jellemzően falhornyolással vagy védőcsövezéssel jár. A felmérésen előre egyeztetjük a várható bontási igényt.',
     },
     {
-      question: 'Milyen hosszú egy átlagos hálózatfelújítás?',
+      question: 'Régi alumínium vezeték esetén mit kell tenni?',
       answer:
-        'A kivitelezés időtartama az ingatlan méretétől, az áramkörök számától és a falak állapotától függ. Konkrét határidőt az ajánlatban rögzítünk, a felmérés eredménye alapján.',
+        'Az alumínium vezetékek idővel meglazulhatnak a kötésekben és alacsonyabb a terhelhetőségük. Hosszú távon a rézvezetékre való csere a megbízható megoldás, de kisebb javításoknál a meglévő állapot vizsgálata dönt.',
     },
     {
-      question: 'A felújítás során az elosztót is cserélni kell?',
+      question: 'Mennyi ideig tart egy lakás hálózatának felújítása?',
       answer:
-        'Nem feltétlenül, de sok esetben a régi elosztó nem alkalmas az új áramkörök biztonságos kiszolgálására. Ennek eldöntésére a felmérés során kerül sor, és az ajánlatban külön rögzítjük.',
+        'Az időtartam függ a lakás alapterületétől, a falazat típusától és a kiállások számától. A pontos ütemezést a helyszíni felmérés után az ajánlatban rögzítjük.',
     },
   ],
+  ctaSection: {
+    title: 'Lakása vagy családi háza elektromos felújítását tervezi?',
+    text: 'Kérjen helyszíni felmérést és ajánlatot a munka részleteinek egyeztetésével.',
+  },
 };
 
-export default function HalozatfelujitasPage() {
+export default function VillamosHalozatFelujitasPage() {
   return (
     <>
       <JsonLd
         data={[
           serviceJsonLd({
-            name: 'Villamos hálózat felújítása',
+            name: 'Villamos hálózat felújítása Székesfehérváron',
             description: data.intro,
             path: '/villamos-halozat-felujitas',
           }),
@@ -88,7 +108,6 @@ export default function HalozatfelujitasPage() {
             { name: 'Szolgáltatások', path: '/szolgaltatasok' },
             { name: data.h1, path: '/villamos-halozat-felujitas' },
           ]),
-          faqJsonLd(data.faq),
         ]}
       />
       <ServicePageContent data={data} />

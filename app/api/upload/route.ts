@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseAdmin } from '@/lib/supabase-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,25 +6,57 @@ const ALLOWED_MIME = new Set([
   'image/jpeg',
   'image/png',
   'image/webp',
-  'image/gif',
   'application/pdf',
 ]);
+
+const UPLOAD_WINDOW_MS = 60 * 60 * 1000;
+const MAX_UPLOADS_PER_IP = 20;
+const uploadHits = new Map<string, number[]>();
+
+function isUploadRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const cutoff = now - UPLOAD_WINDOW_MS;
+  const recent = (uploadHits.get(ip) ?? []).filter((ts) => ts > cutoff);
+  if (recent.length >= MAX_UPLOADS_PER_IP) {
+    uploadHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  uploadHits.set(ip, recent);
+  // Keep map bounded in long-lived server instances
+  if (uploadHits.size > 1000) {
+    for (const [key, timestamps] of Array.from(uploadHits.entries())) {
+      if (timestamps.every((ts) => ts <= cutoff)) {
+        uploadHits.delete(key);
+      }
+    }
+  }
+  return false;
+}
 
 // Magic-byte signatures to confirm the declared MIME type is genuine.
 function detectSignature(bytes: Uint8Array): string | null {
   const startsWith = (sig: number[], offset = 0) =>
-    sig.every((b, i) => bytes[offset + i] === b);
+    bytes.length >= offset + sig.length && sig.every((b, i) => bytes[offset + i] === b);
 
   if (startsWith([0xff, 0xd8, 0xff])) return 'image/jpeg';
   if (startsWith([0x89, 0x50, 0x4e, 0x47])) return 'image/png';
-  if (startsWith([0x52, 0x49, 0x46, 0x46], 0) && startsWith([0x57, 0x45, 0x42, 0x50], 8))
+  if (startsWith([0x52, 0x49, 0x46, 0x46], 0) && startsWith([0x57, 0x45, 0x42, 0x50], 8)) {
     return 'image/webp';
-  if (startsWith([0x47, 0x49, 0x46, 0x38])) return 'image/gif';
+  }
   if (startsWith([0x25, 0x50, 0x44, 0x46])) return 'application/pdf';
   return null;
 }
 
 export async function POST(request: Request) {
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
+  if (ip !== 'unknown' && isUploadRateLimited(ip)) {
+    return NextResponse.json(
+      { error: 'Túl sok fájlfeltöltés rövid időn belül. Kérjük, próbálja később.' },
+      { status: 429 }
+    );
+  }
+
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -48,7 +79,7 @@ export async function POST(request: Request) {
 
   if (!ALLOWED_MIME.has(file.type)) {
     return NextResponse.json(
-      { error: 'Nem támogatott fájltípus. Kép (JPG, PNG, WebP, GIF) vagy PDF tölthető fel.' },
+      { error: 'Nem támogatott fájltípus. JPG, PNG, WebP vagy PDF tölthető fel.' },
       { status: 400 }
     );
   }
