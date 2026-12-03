@@ -7,7 +7,7 @@ export const siteConfig = {
   // Fill these in with the verified company contact details before go-live.
   // They appear on the site, in structured data and in notification e-mails.
   phone: process.env.NEXT_PUBLIC_COMPANY_PHONE ?? '',
-  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL ?? '',
+  email: process.env.NEXT_PUBLIC_COMPANY_EMAIL || 'fehervar@sirotech.hu',
   addressLocality: 'Székesfehérvár',
   addressRegion: 'Fejér vármegye',
   areaServed: ['Székesfehérvár', 'Fejér vármegye'],

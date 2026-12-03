@@ -99,7 +99,7 @@ export async function sendQuoteNotification(data: QuoteRequestData): Promise<Sen
   const secure = process.env.SMTP_SECURE === 'true' || port === 465;
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS;
-  const toEmail = process.env.QUOTE_NOTIFICATION_EMAIL?.trim();
+  const toEmail = process.env.QUOTE_NOTIFICATION_EMAIL?.trim() || 'fehervar@sirotech.hu';
   const fromEmail = process.env.SMTP_FROM?.trim() || user;
 
   if (!host || !user || !pass || !toEmail || !emailRegex.test(toEmail) || !fromEmail) {

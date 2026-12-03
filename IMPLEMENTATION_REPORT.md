@@ -57,10 +57,10 @@ A projektben elvégzett frissítés célja a jóváhagyott bruttó árlista beve
 - [ ] `NEXT_PUBLIC_COMPANY_TAX_ID` – Adószám (és ÁFA-körös státusz ellenőrzése)
 - [ ] `NEXT_PUBLIC_COMPANY_REG_NO` – Cégjegyzékszám / nyilvántartási szám
 - [ ] `NEXT_PUBLIC_COMPANY_PHONE` – Nyilvános telefonszám (aktiválja a fejléc telefonszámát, a „Telefonálok” CTA-kat és a mobil alsó sávot)
-- [ ] `NEXT_PUBLIC_COMPANY_EMAIL` – Nyilvános kapcsolattartási e-mail cím
+- [x] `NEXT_PUBLIC_COMPANY_EMAIL` – Nyilvános kapcsolattartási e-mail cím (alapértelmezett: `fehervar@sirotech.hu`)
 - [ ] `NEXT_PUBLIC_HOSTING_PROVIDER` és `NEXT_PUBLIC_HOSTING_ADDRESS` – Tárhelyszolgáltató pontos neve és székhelye
 - [ ] `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` – Nodemailer SMTP szerver hitelesítő adatai
-- [ ] `QUOTE_NOTIFICATION_EMAIL` – Címzett e-mail cím az ajánlatkérésekhez
+- [x] `QUOTE_NOTIFICATION_EMAIL` – Címzett e-mail cím az ajánlatkérésekhez (alapértelmezett: `fehervar@sirotech.hu`)
 - [ ] `NEXT_PUBLIC_GA4_ID` – Google Analytics 4 mérési azonosító (`G-...`, opcionális)
 - [ ] `NEXT_PUBLIC_FACEBOOK_URL` – Facebook oldal hivatkozása (opcionális)
 

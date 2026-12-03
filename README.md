@@ -52,7 +52,7 @@ Az **Elektro Fehérvár** Next.js 13 (App Router), TypeScript és Tailwind CSS a
 | Változó | Kötelező? | Leírás |
 | --- | --- | --- |
 | `NEXT_PUBLIC_COMPANY_PHONE` | Ajánlott | Megjelenített telefonszám, mobil hívás gomb és JSON-LD |
-| `NEXT_PUBLIC_COMPANY_EMAIL` | Ajánlott | Megjelenített e-mail cím és JSON-LD |
+| `NEXT_PUBLIC_COMPANY_EMAIL` | Ajánlott | Megjelenített e-mail cím és JSON-LD (alapértelmezett: `fehervar@sirotech.hu`) |
 | `NEXT_PUBLIC_FACEBOOK_URL` | Opcionális | Facebook oldal URL |
 | `NEXT_PUBLIC_COMPANY_LEGAL_NAME` | Ajánlott | Hivatalos cégnév az Impresszumhoz, ÁSZF-hez és GDPR-hoz |
 | `NEXT_PUBLIC_COMPANY_ADDRESS` | Ajánlott | Székhely címe |
@@ -67,7 +67,7 @@ Az **Elektro Fehérvár** Next.js 13 (App Router), TypeScript és Tailwind CSS a
 | `SMTP_USER` | Igen (éles) | SMTP felhasználónév |
 | `SMTP_PASS` | Igen (éles) | SMTP jelszó |
 | `SMTP_FROM` | Opcionális | Feladó e-mail cím (alapértelmezett: `SMTP_USER`) |
-| `QUOTE_NOTIFICATION_EMAIL` | Igen (éles) | Címzett e-mail cím, ahová az ajánlatkérések érkeznek |
+| `QUOTE_NOTIFICATION_EMAIL` | Ajánlott | Címzett e-mail cím, ahová az ajánlatkérések érkeznek (alapértelmezett: `fehervar@sirotech.hu`) |
 
 ## Ellenőrzés és Production Build
 
